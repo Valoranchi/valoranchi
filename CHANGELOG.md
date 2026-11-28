@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The `@valoranchi/riot-client/browser` entry, which imports nothing from Node so a renderer or a web page can bundle it: `crosshairCodeToPrimary` reads a crosshair share code into a profile's `primary` block, `crosshairProfileFromTemplate` merges that into an account's existing profile, and `crosshairShapes` gives the rectangles of a crosshair for a preview. `keybindSlot`, `indexKeybindsBySlot`, `keybindDiffers`, `countDifferingKeybinds` and `keybindCombo` work out which binds a setup would change, `humanizeAction` turns an action name into words, and `preferredPresence` picks the presence that says what someone is doing.
+- `decodePresencePrivate` in the raw layer reads the `private` field of a presence for VALORANT, League of Legends, Wild Rift and Teamfight Tactics, and gives `null` for any other product or a field that does not decode. `preferredPresence` is exported from the raw layer too.
+
 ## [0.17.0] - 2026-11-20
 
 ### Added

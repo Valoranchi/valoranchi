@@ -575,6 +575,18 @@ console.log(loadout);
 
 > **Stability note**: The raw entry follows Riot's shapes and may change with the game.
 
+## Browser Helpers
+
+The `@valoranchi/riot-client/browser` entry has the helpers that do not touch Node, so a renderer or a web page can bundle them: crosshair share codes and geometry, keybind comparison and readable action names.
+
+```ts
+import { crosshairCodeToPrimary, crosshairShapes } from "@valoranchi/riot-client/browser";
+
+const primary = crosshairCodeToPrimary(shareCode);
+const { color, rects } = crosshairShapes({ primary });
+console.log(color, rects);
+```
+
 ## From Other Languages
 
 Any runtime can spawn the `riotclient` binary as a child process and parse stdout as JSON. Type definitions can be generated directly from the committed JSON Schemas in `schema/` using tools such as `quicktype`:
