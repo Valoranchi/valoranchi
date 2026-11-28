@@ -40,7 +40,8 @@ export {
   type StoredCatalogue,
 } from "./catalogue/CatalogueStore.js";
 export { FileResponseCache, defaultResponseCacheDir } from "./riot/ResponseCache.js";
-export { decodeValorantPresence } from "./local/Presence.js";
+export { decodePresencePrivate, decodeValorantPresence } from "./local/Presence.js";
+export { preferredPresence } from "./browser/Presence.js";
 export {
   defaultLockfilePath,
   parseLockfile,

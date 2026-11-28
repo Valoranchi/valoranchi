@@ -26,17 +26,38 @@ function parseState(raw: unknown): "menus" | "pregame" | "ingame" | null {
   return null;
 }
 
-function readRaw(privateField: string | null | undefined): Record<string, unknown> | null {
-  if (!privateField || typeof privateField !== "string") {
-    return null;
-  }
+const PLAIN_JSON_PRODUCTS: readonly string[] = [
+  "league_of_legends",
+  "wildrift",
+  "teamfight_tactics",
+];
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
+ * The `private` field of a presence as an object: base64 JSON for VALORANT, plain
+ * JSON for the League and TFT clients, null for anything else or when it does not decode.
+ */
+export function decodePresencePrivate(
+  product: string,
+  privateField: string | null | undefined,
+): Record<string, unknown> | null {
+  if (typeof privateField !== "string" || privateField === "") return null;
+  if (product !== "valorant" && !PLAIN_JSON_PRODUCTS.includes(product)) return null;
   try {
-    const decoded = Buffer.from(privateField, "base64").toString("utf-8");
-    const raw = JSON.parse(decoded) as unknown;
-    return raw && typeof raw === "object" ? (raw as Record<string, unknown>) : null;
+    const text =
+      product === "valorant" ? Buffer.from(privateField, "base64").toString("utf-8") : privateField;
+    const decoded: unknown = JSON.parse(text);
+    return isPlainObject(decoded) ? decoded : null;
   } catch {
     return null;
   }
+}
+
+function readRaw(privateField: string | null | undefined): Record<string, unknown> | null {
+  return decodePresencePrivate("valorant", privateField);
 }
 
 function resolveCard(catalogue: Catalogue | null | undefined, uuid: unknown) {
