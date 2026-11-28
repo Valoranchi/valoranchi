@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Catalogue } from "../src/catalogue/Catalogue.js";
-import { decodeValorantPresence } from "../src/local/Presence.js";
+import { preferredPresence } from "../src/browser.js";
+import { decodePresencePrivate, decodeValorantPresence } from "../src/local/Presence.js";
 
 const sampleCatalogueData = {
   weapons: [],
@@ -163,5 +164,57 @@ describe("decodeValorantPresence", () => {
     expect(decodeValorantPresence("")).toBeNull();
     expect(decodeValorantPresence("not-valid-base64-json@@@")).toBeNull();
     expect(decodeValorantPresence(Buffer.from("not json").toString("base64"))).toBeNull();
+  });
+});
+
+describe("decodePresencePrivate", () => {
+  it("decodes VALORANT's base64 JSON", () => {
+    const b64 = Buffer.from(JSON.stringify({ sessionLoopState: "MENUS" })).toString("base64");
+    expect(decodePresencePrivate("valorant", b64)).toEqual({ sessionLoopState: "MENUS" });
+  });
+
+  it("decodes the plain JSON of League and TFT", () => {
+    expect(decodePresencePrivate("league_of_legends", '{"gameStatus":"inGame"}')).toEqual({
+      gameStatus: "inGame",
+    });
+    expect(decodePresencePrivate("teamfight_tactics", '{"a":1}')).toEqual({ a: 1 });
+  });
+
+  it("returns null for another product, an empty field, garbage or a value that is not an object", () => {
+    const b64 = Buffer.from('{"a":1}').toString("base64");
+    expect(decodePresencePrivate("riot_client", b64)).toBeNull();
+    expect(decodePresencePrivate("valorant", "")).toBeNull();
+    expect(decodePresencePrivate("valorant", undefined)).toBeNull();
+    expect(decodePresencePrivate("valorant", "not-valid-base64-json@@@")).toBeNull();
+    expect(decodePresencePrivate("league_of_legends", "{not json")).toBeNull();
+    expect(decodePresencePrivate("league_of_legends", "[1,2]")).toBeNull();
+    expect(decodePresencePrivate("league_of_legends", "42")).toBeNull();
+  });
+});
+
+describe("preferredPresence", () => {
+  const client = { product: "riot_client", state: "online" };
+  const game = { product: "valorant", state: "ingame" };
+
+  it("picks VALORANT over the Riot Client, and another product over the Riot Client", () => {
+    expect(preferredPresence([client, game])).toBe(game);
+    const league = { product: "league_of_legends", state: "online" };
+    expect(preferredPresence([client, league])).toBe(league);
+  });
+
+  it("never picks a mobile presence, even alone", () => {
+    const phone = { product: "league_of_legends", state: "mobile" };
+    expect(preferredPresence([{ product: "valorant", state: "mobile" }, client])).toBe(client);
+    expect(preferredPresence([phone])).toBeUndefined();
+  });
+
+  it("takes the later one on a tie", () => {
+    const first = { product: "riot_client", state: "online", id: 1 };
+    const second = { product: "riot_client", state: "online", id: 2 };
+    expect(preferredPresence([first, second])).toBe(second);
+  });
+
+  it("returns undefined for an empty list", () => {
+    expect(preferredPresence([])).toBeUndefined();
   });
 });
