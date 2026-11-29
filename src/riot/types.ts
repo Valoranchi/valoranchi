@@ -1125,6 +1125,8 @@ export interface RiotQueueConfigItem {
   Mode: string;
   IsRanked: boolean;
   RequireRoster?: boolean;
+  MapPool?: string[];
+  MapPickStrategyOverride?: string;
 }
 
 export interface RiotQueueConfigsResponse {

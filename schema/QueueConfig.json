@@ -25,9 +25,28 @@
         },
         "mode": {
           "type": "string"
+        },
+        "mapPool": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mapPickStrategy": {
+          "type": ["string", "null"]
         }
       },
-      "required": ["id", "enabled", "ranked", "teamSize", "minPartySize", "maxPartySize", "mode"],
+      "required": [
+        "id",
+        "enabled",
+        "ranked",
+        "teamSize",
+        "minPartySize",
+        "maxPartySize",
+        "mode",
+        "mapPool",
+        "mapPickStrategy"
+      ],
       "additionalProperties": false
     }
   }

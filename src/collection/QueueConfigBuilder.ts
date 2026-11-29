@@ -11,6 +11,8 @@ export class QueueConfigBuilder {
       minPartySize: q.MinPartySize,
       maxPartySize: q.MaxPartySize,
       mode: q.Mode,
+      mapPool: q.MapPool ?? [],
+      mapPickStrategy: q.MapPickStrategyOverride || null,
     }));
   }
 }

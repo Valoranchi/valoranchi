@@ -871,6 +871,9 @@ export type QueueConfig = {
   minPartySize: number;
   maxPartySize: number;
   mode: string;
+  /** Map codenames in rotation, like `Duality` for Bind. */
+  mapPool: string[];
+  mapPickStrategy: string | null;
 };
 
 export type Premier = {

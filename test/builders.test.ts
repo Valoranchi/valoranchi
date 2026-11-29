@@ -235,6 +235,8 @@ describe("ContentBuilder, QueueConfigBuilder, GameSessionBuilder", () => {
           MinPartySize: 1,
           MaxPartySize: 5,
           Mode: "bomb",
+          MapPool: ["Duality", "Jam"],
+          MapPickStrategyOverride: "lowestRecencyScore",
         },
       ],
     };
@@ -243,6 +245,8 @@ describe("ContentBuilder, QueueConfigBuilder, GameSessionBuilder", () => {
     expect(queues).toHaveLength(1);
     expect(queues[0]?.id).toBe("competitive");
     expect(queues[0]?.ranked).toBe(true);
+    expect(queues[0]?.mapPool).toEqual(["Duality", "Jam"]);
+    expect(queues[0]?.mapPickStrategy).toBe("lowestRecencyScore");
   });
 
   it("builds game session", () => {
