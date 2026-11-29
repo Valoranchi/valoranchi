@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-11-29
+
 ### Added
 
 - `QueueConfig` carries `mapPool`, the codenames of the maps in rotation (like `Duality` for Bind), and `mapPickStrategy`, the rule Riot picks the map with (`lowestRecencyScore` in competitive).
