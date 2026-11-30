@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-11-30
+
 ### Added
 
 - `party.setBroadcastHud(puuid, on)` turns the broadcast HUD on or off for a custom game observer, and `RiotPartyMember` carries `UseBroadcastHUD`.
