@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-11-30
+
 ### Fixed
 
 - A party Riot reports as `CUSTOM_GAME_SETUP`, with its old queue, counts as a custom game, so its settings and teams can be changed.
