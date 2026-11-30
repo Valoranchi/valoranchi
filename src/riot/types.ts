@@ -588,11 +588,11 @@ export interface RiotPartyRequestItem {
 }
 
 export interface RiotPartyCustomGameMembership {
-  TeamOne?: Array<{ Subject: string }>;
-  TeamTwo?: Array<{ Subject: string }>;
-  TeamSpectate?: Array<{ Subject: string }>;
-  TeamOneCoaches?: Array<{ Subject: string }>;
-  TeamTwoCoaches?: Array<{ Subject: string }>;
+  teamOne?: Array<{ Subject: string }> | null;
+  teamTwo?: Array<{ Subject: string }> | null;
+  teamSpectate?: Array<{ Subject: string }> | null;
+  teamOneCoaches?: Array<{ Subject: string }> | null;
+  teamTwoCoaches?: Array<{ Subject: string }> | null;
 }
 
 export interface RiotPartyCustomGameData {

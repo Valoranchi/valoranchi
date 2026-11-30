@@ -381,7 +381,8 @@ export class PartyValidator {
       throw new ValidationError("not-a-member", "Caller is not a member of the party");
     }
     const isCustom =
-      party.State === "CUSTOM_GAME" || party.MatchmakingData?.QueueID?.toLowerCase() === "custom";
+      CUSTOM_GAME_STATES.includes(party.State) ||
+      party.MatchmakingData?.QueueID?.toLowerCase() === "custom";
     if (!isCustom) {
       throw new ValidationError("not-custom-game", "Party is not in custom game mode");
     }
@@ -400,33 +401,32 @@ export class PartyValidator {
 
     let mapPath = settings.map;
     if (mapPath) {
+      const wanted = catalogue.findMap(mapPath)?.mapUrl ?? mapPath;
       const match = configs.EnabledMaps.find(
         (p) =>
-          p.toLowerCase() === mapPath.toLowerCase() ||
-          catalogue.getMapByPath(p)?.displayName.toLowerCase() === mapPath.toLowerCase() ||
-          catalogue.findMap(mapPath)?.mapUrl.toLowerCase() === p.toLowerCase(),
+          codename(p) === codename(wanted) ||
+          catalogue.getMapByPath(p)?.displayName.toLowerCase() === mapPath.toLowerCase(),
       );
       if (!match) {
         throw new ValidationError("map-not-enabled", `Map '${settings.map}' is not enabled`, {
           map: settings.map,
         });
       }
-      mapPath = match;
+      mapPath = isPath(match) ? match : wanted;
     }
 
     let modePath = settings.mode;
     if (modePath) {
       const match = configs.EnabledModes.find(
         (p) =>
-          p.toLowerCase() === modePath.toLowerCase() ||
-          p.toLowerCase().includes(modePath.toLowerCase()),
+          codename(p) === codename(modePath) || p.toLowerCase().includes(modePath.toLowerCase()),
       );
       if (!match) {
         throw new ValidationError("mode-not-enabled", `Mode '${settings.mode}' is not enabled`, {
           mode: settings.mode,
         });
       }
-      modePath = match;
+      modePath = isPath(modePath) ? modePath : match;
     }
 
     if (settings.server) {
@@ -473,8 +473,8 @@ export class PartyValidator {
     const selfMember = this.validateCustomGame(party, selfPuuid);
     this.assertOwner(selfMember);
     const membership = party!.CustomGameData?.Membership;
-    const teamOneCount = membership?.TeamOne?.length ?? 0;
-    const teamTwoCount = membership?.TeamTwo?.length ?? 0;
+    const teamOneCount = membership?.teamOne?.length ?? 0;
+    const teamTwoCount = membership?.teamTwo?.length ?? 0;
     if (teamOneCount + teamTwoCount === 0) {
       throw new ValidationError(
         "no-team-players",
@@ -539,6 +539,15 @@ export class PartyValidator {
     return { partyId: party.ID, puuid: targetPuuid, isModerator };
   }
 }
+
+// Riot moves a party being set up as a custom game to CUSTOM_GAME_SETUP and keeps its queue.
+const CUSTOM_GAME_STATES = ["CUSTOM_GAME", "CUSTOM_GAME_SETUP"];
+
+const isPath = (value: string): boolean => value.startsWith("/");
+
+// Riot lists enabled maps and modes either by path or by the codename the path ends with.
+const codename = (value: string): string =>
+  (value.split("/").pop() ?? value).split(".")[0].toLowerCase();
 
 export function normalizeCustomGameTeam(raw: string): string {
   const lower = raw.trim().toLowerCase();

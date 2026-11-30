@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A party Riot reports as `CUSTOM_GAME_SETUP`, with its old queue, counts as a custom game, so its settings and teams can be changed.
+- Custom game maps and modes are matched when Riot lists them by codename (`Ascent`, `BombGameMode`), and their paths are what gets sent.
+- `RiotPartyCustomGameMembership` uses Riot's own keys (`teamOne`, `teamTwo`, `teamSpectate`, `teamOneCoaches`, `teamTwoCoaches`), so starting a custom game sees the players on each team.
+
 ## [0.19.0] - 2026-11-29
 
 ### Added

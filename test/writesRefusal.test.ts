@@ -776,6 +776,43 @@ describe("live actions and party refusal validators for all 15 reasons", () => {
     );
   });
 
+  it("takes a party being set up as a custom game, as Riot reports it, for one", () => {
+    const settingUp = {
+      ID: "p1",
+      State: "CUSTOM_GAME_SETUP",
+      MatchmakingData: { QueueID: "competitive" },
+      Members: [{ Subject: "me", IsOwner: true }],
+    } as unknown as RiotPartyResponse;
+
+    expect(PartyValidator.validateCustomGame(settingUp, "me").Subject).toBe("me");
+  });
+
+  it("matches maps and modes Riot lists by codename and sends their paths", () => {
+    const byCodename = {
+      ...customConfigs,
+      EnabledMaps: ["Ascent", "Skirmish_A"],
+      EnabledModes: ["BombGameMode", "SkirmishGameMode"],
+    } as unknown as RiotCustomGameConfigsResponse;
+
+    const payload = PartyValidator.validateSetCustomGameSettings(
+      customParty,
+      "me",
+      {
+        map: "/Game/Maps/Ascent/Ascent",
+        mode: "/Game/GameModes/Bomb/BombGameMode.BombGameMode_C",
+        server: null,
+        rules: {},
+      },
+      byCodename,
+      catalogue,
+    );
+
+    expect(payload).toMatchObject({
+      Map: "/Game/Maps/Ascent/Ascent",
+      Mode: "/Game/GameModes/Bomb/BombGameMode.BombGameMode_C",
+    });
+  });
+
   it("refuses custom game settings when map is not enabled (map-not-enabled)", () => {
     expect(() =>
       PartyValidator.validateSetCustomGameSettings(
@@ -827,7 +864,7 @@ describe("live actions and party refusal validators for all 15 reasons", () => {
       State: "CUSTOM_GAME",
       Members: [{ Subject: "me", IsOwner: true }],
       CustomGameData: {
-        Membership: { TeamOne: [], TeamTwo: [] },
+        Membership: { teamOne: [], teamTwo: [] },
       },
     } as unknown as RiotPartyResponse;
 
