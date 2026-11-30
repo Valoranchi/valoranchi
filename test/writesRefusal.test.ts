@@ -813,6 +813,22 @@ describe("live actions and party refusal validators for all 15 reasons", () => {
     });
   });
 
+  it("lets only the owner set an observer's broadcast HUD", () => {
+    const party = {
+      ID: "p1",
+      Members: [{ Subject: "me", IsOwner: true }, { Subject: "them" }],
+    } as unknown as RiotPartyResponse;
+
+    expect(PartyValidator.validateSetBroadcastHud(party, "me", "them", true)).toEqual({
+      partyId: "p1",
+      puuid: "them",
+      useBroadcastHud: true,
+    });
+    expect(() => PartyValidator.validateSetBroadcastHud(party, "them", "me", true)).toThrowError(
+      expect.objectContaining({ reason: "not-owner" }),
+    );
+  });
+
   it("refuses custom game settings when map is not enabled (map-not-enabled)", () => {
     expect(() =>
       PartyValidator.validateSetCustomGameSettings(

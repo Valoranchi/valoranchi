@@ -519,6 +519,28 @@ export class PartyService implements PartyApi {
     return this.current();
   }
 
+  async validateSetBroadcastHud(
+    puuid: string,
+    useBroadcastHud: boolean,
+  ): Promise<{ partyId: string; puuid: string; useBroadcastHud: boolean }> {
+    const session = await this.context.sessions.session();
+    const api = this.context.api(session);
+    const partyPlayer = await api.partyPlayer();
+    if (!partyPlayer?.CurrentPartyID)
+      throw new ValidationError("no-party", "Not currently in a party");
+    const party = await api.party(partyPlayer.CurrentPartyID);
+    return PartyValidator.validateSetBroadcastHud(party, session.puuid, puuid, useBroadcastHud);
+  }
+
+  async setBroadcastHud(puuid: string, useBroadcastHud: boolean): Promise<Party> {
+    const validated = await this.validateSetBroadcastHud(puuid, useBroadcastHud);
+    const session = await this.context.sessions.session();
+    await this.context
+      .api(session)
+      .setPlayerBroadcastHudStatus(validated.partyId, validated.puuid, validated.useBroadcastHud);
+    return this.current();
+  }
+
   async validateRefresh(): Promise<{ method: string; paths: string[] }> {
     const session = await this.context.sessions.session();
     const partyPlayer = await this.context.api(session).partyPlayer();

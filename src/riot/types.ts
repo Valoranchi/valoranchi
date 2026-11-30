@@ -578,6 +578,7 @@ export interface RiotPartyMember {
   IsOwner?: boolean;
   IsReady?: boolean;
   IsModerator?: boolean;
+  UseBroadcastHUD?: boolean;
 }
 
 export interface RiotPartyRequestItem {

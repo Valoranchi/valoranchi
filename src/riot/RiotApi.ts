@@ -337,6 +337,19 @@ export class RiotApi {
     );
   }
 
+  async setPlayerBroadcastHudStatus(
+    partyId: string,
+    puuid: string,
+    useBroadcastHud: boolean,
+  ): Promise<unknown> {
+    const url = `${this.session.endpoints.glz}/parties/v1/parties/${encodeURIComponent(partyId)}/setplayerbroadcasthudstatus`;
+    return this.gateway.post(
+      url,
+      { Subject: puuid, UseBroadcastHUD: useBroadcastHud },
+      this.session.headers(),
+    );
+  }
+
   async refreshPartyPings(partyId: string, puuid = this.session.puuid): Promise<unknown> {
     const url = `${this.session.endpoints.glz}/parties/v1/parties/${encodeURIComponent(partyId)}/members/${encodeURIComponent(puuid)}/refreshPings`;
     return this.gateway.post(url, undefined, this.session.headers());

@@ -522,6 +522,23 @@ export class PartyValidator {
     targetPuuid: string,
     isModerator: boolean,
   ): { partyId: string; puuid: string; isModerator: boolean } {
+    return { ...this.validateOwnerActsOnMember(party, selfPuuid, targetPuuid), isModerator };
+  }
+
+  static validateSetBroadcastHud(
+    party: RiotPartyResponse | null | undefined,
+    selfPuuid: string,
+    targetPuuid: string,
+    useBroadcastHud: boolean,
+  ): { partyId: string; puuid: string; useBroadcastHud: boolean } {
+    return { ...this.validateOwnerActsOnMember(party, selfPuuid, targetPuuid), useBroadcastHud };
+  }
+
+  private static validateOwnerActsOnMember(
+    party: RiotPartyResponse | null | undefined,
+    selfPuuid: string,
+    targetPuuid: string,
+  ): { partyId: string; puuid: string } {
     if (!party || !party.ID) {
       throw new ValidationError("no-party", "Not currently in a party");
     }
@@ -536,7 +553,7 @@ export class PartyValidator {
         puuid: targetPuuid,
       });
     }
-    return { partyId: party.ID, puuid: targetPuuid, isModerator };
+    return { partyId: party.ID, puuid: targetPuuid };
   }
 }
 

@@ -266,6 +266,11 @@ export interface PartyApi {
     puuid: string,
     isModerator: boolean,
   ): Promise<{ partyId: string; puuid: string; isModerator: boolean }>;
+  setBroadcastHud(puuid: string, useBroadcastHud: boolean): Promise<Party>;
+  validateSetBroadcastHud(
+    puuid: string,
+    useBroadcastHud: boolean,
+  ): Promise<{ partyId: string; puuid: string; useBroadcastHud: boolean }>;
   refresh(): Promise<Party>;
   validateRefresh(): Promise<{ method: string; paths: string[] }>;
 }

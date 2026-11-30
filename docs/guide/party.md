@@ -722,6 +722,14 @@ riotclient party-servers pdx,sjc --yes
 }
 ```
 
+### setBroadcastHud
+
+Turns the broadcast HUD on or off for a custom game observer by PUUID: most of the HUD is removed from that observer's view, for laying a custom HUD over their feed. Only the party owner can change it, and not once the game has started.
+
+```ts
+await client.party.setBroadcastHud("5b8c0d2e-2345-6789-abcd-ef0123456789", true);
+```
+
 ### setModerator
 
 Toggles tournament moderator privileges for a custom game participant by PUUID.
