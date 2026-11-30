@@ -295,7 +295,7 @@ export class RiotApi {
   }
 
   async makePartyDefault(partyId: string, queue: string): Promise<unknown> {
-    const url = `${this.session.endpoints.glz}/parties/v1/parties/${encodeURIComponent(partyId)}/makedefault?queueID=${encodeURIComponent(queue)}`;
+    const url = `${this.session.endpoints.glz}/parties/v1/parties/${encodeURIComponent(partyId)}/converttodefault?queueID=${encodeURIComponent(queue)}`;
     return this.gateway.post(url, undefined, this.session.headers());
   }
 

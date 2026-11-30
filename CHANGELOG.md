@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `makePartyDefault` calls `converttodefault`, the endpoint the game uses to leave a custom game; `makedefault` answers 404.
+
 ## [0.20.0] - 2026-11-30
 
 ### Fixed
