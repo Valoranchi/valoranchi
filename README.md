@@ -678,6 +678,10 @@ The token check at the start of the workflow expects a granular npm token with *
 - No background telemetry or credential logging
 - No unconfirmed store purchases (all purchases require explicit dual confirmation)
 
+## License
+
+[Apache License 2.0](LICENSE). Software that uses or redistributes this library must keep the attribution in [NOTICE](NOTICE) in its documentation, its credits or a NOTICE file of its own. Versions up to 0.21.0 were published under MIT and stay so.
+
 ## Disclaimer
 
 This project is an unofficial tool and is not endorsed by, directly affiliated with, maintained, authorized, or sponsored by Riot Games, Inc. VALORANT and all related properties are trademarks or registered trademarks of Riot Games, Inc.

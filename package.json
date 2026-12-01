@@ -27,7 +27,8 @@
   },
   "files": [
     "dist",
-    "schema"
+    "schema",
+    "NOTICE"
   ],
   "engines": {
     "node": ">=20"
@@ -42,7 +43,7 @@
     "valorant-api"
   ],
   "author": "Matias Obezzi <matiasobezzi@gmail.com>",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "scripts": {
     "build": "tsc",
     "lint": "eslint .",
