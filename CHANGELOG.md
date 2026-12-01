@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.1] - 2026-12-01
+
 ### Changed
 
 - The license is now Apache 2.0: software that uses or redistributes the library must keep the attribution in `NOTICE`. Versions up to 0.21.0 stay under MIT.
