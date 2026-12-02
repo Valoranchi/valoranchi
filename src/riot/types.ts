@@ -607,6 +607,13 @@ export interface RiotPartyCustomGameData {
   Membership?: RiotPartyCustomGameMembership;
 }
 
+export interface RiotQueueIneligibility {
+  Subject?: string;
+  QueueIDs?: string[];
+  Reason?: string;
+  Expiry?: string;
+}
+
 export interface RiotPartyResponse {
   ID: string;
   State: string;
@@ -615,7 +622,7 @@ export interface RiotPartyResponse {
     QueueID?: string;
   } | null;
   EligibleQueues?: string[];
-  QueueIneligibilities?: unknown[];
+  QueueIneligibilities?: RiotQueueIneligibility[];
   InviteCode?: string | null;
   Invites?: unknown[] | null;
   Requests?: RiotPartyRequestItem[] | null;

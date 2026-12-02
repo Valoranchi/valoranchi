@@ -222,13 +222,26 @@ describe("PartyValidator", () => {
     ).toThrowError(expect.objectContaining({ reason: "queue-not-eligible" }));
   });
 
-  it("throws queue-restricted when party has QueueIneligibilities", () => {
+  it("throws queue-restricted when an ineligibility covers the current queue", () => {
     const party = baseParty({
-      QueueIneligibilities: ["RankDisparity"],
+      QueueIneligibilities: [
+        { Subject: "member-puuid", QueueIDs: ["Competitive"], Reason: "RANK_DISPARITY" },
+      ],
     });
     expect(() =>
       PartyValidator.validate(party, "owner-puuid", { type: "start-matchmaking" }),
     ).toThrowError(expect.objectContaining({ reason: "queue-restricted" }));
+  });
+
+  it("ignores ineligibilities for other queues", () => {
+    const party = baseParty({
+      QueueIneligibilities: [
+        { Subject: "owner-puuid", QueueIDs: ["premier"], Reason: "QUEUE_RESTRICTED_INELIGIBLE" },
+      ],
+    });
+    expect(
+      PartyValidator.validate(party, "owner-puuid", { type: "start-matchmaking" }),
+    ).toMatchObject({ method: "POST" });
   });
 
   it("throws restricted when party has RestrictedSeconds > 0", () => {

@@ -278,11 +278,15 @@ export class PartyValidator {
       }
     }
 
-    if (party.QueueIneligibilities && party.QueueIneligibilities.length > 0) {
+    const queue = currentQueue?.toLowerCase();
+    const blocking = (party.QueueIneligibilities ?? []).filter((item) =>
+      item.QueueIDs?.some((id) => id.toLowerCase() === queue),
+    );
+    if (blocking.length > 0) {
       throw new ValidationError(
         "queue-restricted",
         "Party is ineligible for matchmaking in current queue",
-        { ineligibilities: party.QueueIneligibilities },
+        { ineligibilities: blocking },
       );
     }
 
