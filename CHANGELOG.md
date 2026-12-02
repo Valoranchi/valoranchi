@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `party.leave()` and `RiotApi.leaveParty(puuid, partyId)` leave with the call the game makes, `POST /parties/v1/players/{puuid}/leaveparty/{partyId}`, instead of deleting the player. `leaveParty` now takes the party id.
+
 ## [0.21.2] - 2026-12-02
 
 ### Fixed

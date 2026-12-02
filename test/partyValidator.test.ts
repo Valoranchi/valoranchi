@@ -408,8 +408,8 @@ describe("PartyValidator", () => {
         type: "leave",
       });
       expect(req).toEqual({
-        method: "DELETE",
-        path: "/parties/v1/players/member-puuid",
+        method: "POST",
+        path: "/parties/v1/players/member-puuid/leaveparty/party-123",
       });
     });
 

@@ -85,7 +85,7 @@ export class PartyValidator {
       case "stop-matchmaking":
         return this.validateStopMatchmaking(party, selfMember);
       case "leave":
-        return this.validateLeave(selfPuuid);
+        return this.validateLeave(party, selfPuuid);
     }
   }
 
@@ -321,10 +321,10 @@ export class PartyValidator {
     };
   }
 
-  private static validateLeave(selfPuuid: string): PartyActionRequest {
+  private static validateLeave(party: RiotPartyResponse, selfPuuid: string): PartyActionRequest {
     return {
-      method: "DELETE",
-      path: `/parties/v1/players/${encodeURIComponent(selfPuuid)}`,
+      method: "POST",
+      path: `/parties/v1/players/${encodeURIComponent(selfPuuid)}/leaveparty/${encodeURIComponent(party.ID)}`,
     };
   }
 

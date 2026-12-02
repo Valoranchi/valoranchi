@@ -548,9 +548,10 @@ describe("RiotApi", () => {
       expect.any(Object),
     );
 
-    await api.leaveParty("self-puuid");
-    expect(mockDelete).toHaveBeenCalledWith(
-      "https://glz-latam-1.na.a.pvp.net/parties/v1/players/self-puuid",
+    await api.leaveParty("self-puuid", "party-1");
+    expect(mockPost).toHaveBeenCalledWith(
+      "https://glz-latam-1.na.a.pvp.net/parties/v1/players/self-puuid/leaveparty/party-1",
+      undefined,
       expect.any(Object),
     );
   });

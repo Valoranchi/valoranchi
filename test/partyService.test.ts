@@ -199,8 +199,9 @@ describe("PartyService", () => {
 
     it("leaves party", async () => {
       await service.leave();
-      expect(mockDelete).toHaveBeenCalledWith(
-        "https://glz-latam-1.na.a.pvp.net/parties/v1/players/self-puuid",
+      expect(mockPost).toHaveBeenCalledWith(
+        "https://glz-latam-1.na.a.pvp.net/parties/v1/players/self-puuid/leaveparty/party-1",
+        undefined,
         expect.any(Object),
       );
     });

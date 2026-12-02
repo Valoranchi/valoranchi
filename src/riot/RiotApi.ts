@@ -264,9 +264,9 @@ export class RiotApi {
     return this.gateway.post(url, undefined, this.session.headers());
   }
 
-  async leaveParty(puuid: string): Promise<unknown> {
-    const url = `${this.session.endpoints.glz}/parties/v1/players/${encodeURIComponent(puuid)}`;
-    return this.gateway.delete(url, this.session.headers());
+  async leaveParty(puuid: string, partyId: string): Promise<unknown> {
+    const url = `${this.session.endpoints.glz}/parties/v1/players/${encodeURIComponent(puuid)}/leaveparty/${encodeURIComponent(partyId)}`;
+    return this.gateway.post(url, undefined, this.session.headers());
   }
 
   async joinParty(partyId: string, puuid = this.session.puuid): Promise<unknown> {

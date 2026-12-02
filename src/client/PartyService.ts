@@ -215,7 +215,7 @@ export class PartyService implements PartyApi {
         await api.stopPartyMatchmaking(partyId);
         break;
       case "leave":
-        await api.leaveParty(selfPuuid);
+        await api.leaveParty(selfPuuid, partyId);
         break;
     }
   }
