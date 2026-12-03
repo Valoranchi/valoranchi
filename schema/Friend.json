@@ -76,6 +76,15 @@
           "type": ["string", "null"],
           "enum": ["menus", "pregame", "ingame", null]
         },
+        "idle": {
+          "type": ["boolean", "null"]
+        },
+        "provisioningFlow": {
+          "type": ["string", "null"]
+        },
+        "scoreType": {
+          "type": ["string", "null"]
+        },
         "queue": {
           "type": ["string", "null"]
         },
@@ -113,10 +122,47 @@
             },
             "owner": {
               "type": ["boolean", "null"]
+            },
+            "state": {
+              "type": ["string", "null"]
             }
           },
-          "required": ["id", "size", "max", "owner"],
+          "required": ["id", "size", "max", "owner", "state"],
           "additionalProperties": false
+        },
+        "custom": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["name"],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "premier": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "rosterName": {
+                  "type": "string"
+                }
+              },
+              "required": ["rosterName"],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "competitiveTier": {
           "type": ["number", "null"]
@@ -196,9 +242,14 @@
       },
       "required": [
         "state",
+        "idle",
+        "provisioningFlow",
+        "scoreType",
         "queue",
         "map",
         "party",
+        "custom",
+        "premier",
         "competitiveTier",
         "leaderboardPosition",
         "accountLevel",

@@ -56,6 +56,9 @@ describe("decodeValorantPresence", () => {
     const result = decodeValorantPresence(b64, catalogue);
     expect(result).toEqual({
       state: "menus",
+      idle: null,
+      provisioningFlow: null,
+      scoreType: null,
       queue: "unrated",
       map: {
         path: "/Game/Maps/Ascent/Ascent",
@@ -66,7 +69,10 @@ describe("decodeValorantPresence", () => {
         size: 2,
         max: 5,
         owner: true,
+        state: null,
       },
+      custom: null,
+      premier: null,
       competitiveTier: 15,
       leaderboardPosition: 120,
       accountLevel: 75,
@@ -112,6 +118,9 @@ describe("decodeValorantPresence", () => {
     const result = decodeValorantPresence(b64);
     expect(result).toEqual({
       state: "ingame",
+      idle: null,
+      provisioningFlow: null,
+      scoreType: null,
       queue: "competitive",
       map: {
         path: "/Game/Maps/Bonsai/Bonsai",
@@ -122,7 +131,10 @@ describe("decodeValorantPresence", () => {
         size: 3,
         max: 5,
         owner: false,
+        state: null,
       },
+      custom: null,
+      premier: null,
       competitiveTier: 20,
       leaderboardPosition: 10,
       accountLevel: 150,
@@ -138,6 +150,51 @@ describe("decodeValorantPresence", () => {
       },
       score: { ally: 13, enemy: 11 },
     });
+  });
+
+  it("reads idle, provisioning, score type, party state, custom game and Premier roster from the top level", () => {
+    const raw = {
+      isIdle: true,
+      provisioningFlow: "CustomGame",
+      gameScoreType: "Rounds",
+      partyState: "MATCHMAKING",
+      customGameName: "Scrims",
+      premierPresenceData: { rosterName: "Team Alpha" },
+    };
+    const b64 = Buffer.from(JSON.stringify(raw)).toString("base64");
+
+    expect(decodeValorantPresence(b64)).toMatchObject({
+      idle: true,
+      provisioningFlow: "CustomGame",
+      scoreType: "Rounds",
+      party: { state: "MATCHMAKING" },
+      custom: { name: "Scrims" },
+      premier: { rosterName: "Team Alpha" },
+    });
+  });
+
+  it("reads the same fields from the presence blocks when the top level is absent", () => {
+    const raw = {
+      matchPresenceData: { provisioningFlow: "ShootingRange", gameScoreType: "Points" },
+      partyPresenceData: { partyState: "DEFAULT", customGameName: "Pickup" },
+    };
+    const b64 = Buffer.from(JSON.stringify(raw)).toString("base64");
+
+    expect(decodeValorantPresence(b64)).toMatchObject({
+      idle: null,
+      provisioningFlow: "ShootingRange",
+      scoreType: "Points",
+      party: { state: "DEFAULT" },
+      custom: { name: "Pickup" },
+      premier: null,
+    });
+  });
+
+  it("falls back to the party owner's provisioning flow", () => {
+    const raw = { partyPresenceData: { partyOwnerProvisioningFlow: "CustomGame" } };
+    const b64 = Buffer.from(JSON.stringify(raw)).toString("base64");
+
+    expect(decodeValorantPresence(b64)?.provisioningFlow).toBe("CustomGame");
   });
 
   it("prefers flat keys over nested keys", () => {

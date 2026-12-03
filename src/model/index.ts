@@ -121,9 +121,20 @@ export type PresenceState = "online" | "away" | "busy" | "mobile" | "offline";
 
 export type ValorantPresence = {
   state: "menus" | "pregame" | "ingame" | null;
+  idle: boolean | null;
+  provisioningFlow: string | null;
+  scoreType: string | null;
   queue: string | null;
   map: { path: string; name: string | null } | null;
-  party: { id: string | null; size: number | null; max: number | null; owner: boolean | null };
+  party: {
+    id: string | null;
+    size: number | null;
+    max: number | null;
+    owner: boolean | null;
+    state: string | null;
+  };
+  custom: { name: string } | null;
+  premier: { rosterName: string } | null;
   competitiveTier: number | null;
   leaderboardPosition: number | null;
   accountLevel: number | null;

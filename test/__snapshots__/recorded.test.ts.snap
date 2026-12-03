@@ -19,6 +19,8 @@ exports[`recorded Riot payloads build the same models as when recorded > friends
           "uuid": "1711d20d-4b1c-c64a-14be-d4ae58a457c6",
         },
         "competitiveTier": 16,
+        "custom": null,
+        "idle": false,
         "leaderboardPosition": 0,
         "map": {
           "name": null,
@@ -29,12 +31,16 @@ exports[`recorded Riot payloads build the same models as when recorded > friends
           "max": 5,
           "owner": true,
           "size": 1,
+          "state": "DEFAULT",
         },
+        "premier": null,
+        "provisioningFlow": "Matchmaking",
         "queue": "competitive",
         "score": {
           "ally": 12,
           "enemy": 7,
         },
+        "scoreType": "Rounds",
         "state": "ingame",
         "title": {
           "name": "",
@@ -259,6 +265,8 @@ exports[`recorded Riot payloads build the same models as when recorded > friends
           "uuid": "c7a558e8-499c-839f-c98b-9c906d4219da",
         },
         "competitiveTier": 18,
+        "custom": null,
+        "idle": false,
         "leaderboardPosition": 0,
         "map": {
           "name": "Ascent",
@@ -269,12 +277,16 @@ exports[`recorded Riot payloads build the same models as when recorded > friends
           "max": 5,
           "owner": false,
           "size": 3,
+          "state": "DEFAULT",
         },
+        "premier": null,
+        "provisioningFlow": "Matchmaking",
         "queue": "competitive",
         "score": {
           "ally": 11,
           "enemy": 6,
         },
+        "scoreType": "Rounds",
         "state": "ingame",
         "title": {
           "name": "",
@@ -319,6 +331,8 @@ exports[`recorded Riot payloads build the same models as when recorded > friends
           "uuid": "920957bd-4517-2e67-3402-92a0b782c678",
         },
         "competitiveTier": 14,
+        "custom": null,
+        "idle": false,
         "leaderboardPosition": 0,
         "map": null,
         "party": {
@@ -326,12 +340,16 @@ exports[`recorded Riot payloads build the same models as when recorded > friends
           "max": 5,
           "owner": true,
           "size": 1,
+          "state": "DEFAULT",
         },
+        "premier": null,
+        "provisioningFlow": "Invalid",
         "queue": "unrated",
         "score": {
           "ally": 0,
           "enemy": 0,
         },
+        "scoreType": "Points",
         "state": "menus",
         "title": {
           "name": "",

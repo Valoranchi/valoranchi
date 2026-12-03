@@ -17,6 +17,10 @@ function parseBoolean(value: unknown): boolean | null {
   return null;
 }
 
+function parseText(value: unknown): string | null {
+  return typeof value === "string" && value.length > 0 ? value : null;
+}
+
 function parseState(raw: unknown): "menus" | "pregame" | "ingame" | null {
   if (typeof raw !== "string") return null;
   const lower = raw.toLowerCase();
@@ -34,6 +38,10 @@ const PLAIN_JSON_PRODUCTS: readonly string[] = [
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function asObject(value: unknown): Record<string, unknown> {
+  return isPlainObject(value) ? value : {};
 }
 
 /**
@@ -106,11 +114,22 @@ function readState(
 function readParty(raw: Record<string, unknown>, partyData: Record<string, unknown>) {
   const rawPartyId = raw.partyId ?? partyData.partyId;
   return {
-    id: typeof rawPartyId === "string" && rawPartyId.length > 0 ? rawPartyId : null,
+    id: parseText(rawPartyId),
     size: parseNumber(raw.partySize ?? partyData.partySize),
     max: parseNumber(raw.maxPartySize ?? partyData.maxPartySize),
     owner: parseBoolean(raw.isPartyOwner ?? partyData.isPartyOwner),
+    state: parseText(raw.partyState ?? partyData.partyState),
   };
+}
+
+function readCustom(raw: Record<string, unknown>, partyData: Record<string, unknown>) {
+  const name = parseText(raw.customGameName ?? partyData.customGameName);
+  return name ? { name } : null;
+}
+
+function readPremier(premierData: Record<string, unknown>) {
+  const rosterName = parseText(premierData.rosterName);
+  return rosterName ? { rosterName } : null;
 }
 
 function readScore(raw: Record<string, unknown>, partyData: Record<string, unknown>) {
@@ -144,18 +163,26 @@ export function decodeValorantPresence(
   const raw = readRaw(privateField);
   if (!raw) return null;
 
-  const matchData = (raw.matchPresenceData as Record<string, unknown> | undefined) ?? {};
-  const partyData = (raw.partyPresenceData as Record<string, unknown> | undefined) ?? {};
-  const playerData = (raw.playerPresenceData as Record<string, unknown> | undefined) ?? {};
+  const matchData = asObject(raw.matchPresenceData);
+  const partyData = asObject(raw.partyPresenceData);
+  const playerData = asObject(raw.playerPresenceData);
+  const premierData = asObject(raw.premierPresenceData);
 
   const rawQueue = raw.queueId ?? matchData.queueId;
   const rawMap = raw.matchMap ?? matchData.matchMap ?? partyData.partyOwnerMatchMap;
 
   return {
     state: readState(raw, matchData, partyData),
-    queue: typeof rawQueue === "string" && rawQueue.length > 0 ? rawQueue : null,
+    idle: parseBoolean(raw.isIdle),
+    provisioningFlow: parseText(
+      raw.provisioningFlow ?? matchData.provisioningFlow ?? partyData.partyOwnerProvisioningFlow,
+    ),
+    scoreType: parseText(raw.gameScoreType ?? matchData.gameScoreType),
+    queue: parseText(rawQueue),
     map: resolveMap(catalogue, rawMap),
     party: readParty(raw, partyData),
+    custom: readCustom(raw, partyData),
+    premier: readPremier(premierData),
     score: readScore(raw, partyData),
     ...readIdentity(raw, playerData, catalogue),
   };
