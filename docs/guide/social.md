@@ -34,14 +34,20 @@ riotclient friends
       "since": "2026-09-29T12:00:00.000Z",
       "valorant": {
         "state": "menus",
+        "idle": false,
+        "provisioningFlow": "Matchmaking",
+        "scoreType": null,
         "queue": "competitive",
         "map": null,
         "party": {
           "id": "b11d9f82-1234-5678-9abc-def012345678",
           "size": 1,
           "max": 5,
-          "owner": true
+          "owner": true,
+          "state": "DEFAULT"
         },
+        "custom": null,
+        "premier": null,
         "competitiveTier": 17,
         "leaderboardPosition": 0,
         "accountLevel": 128,
