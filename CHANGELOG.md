@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-03
+
 ### Added
 
 - `ValorantPresence` carries `idle`, `provisioningFlow`, `scoreType`, `party.state`, `custom` (the custom game name) and `premier` (the Premier roster name). Each is read from the top level or from the presence block Riot puts it in, like the existing fields.
