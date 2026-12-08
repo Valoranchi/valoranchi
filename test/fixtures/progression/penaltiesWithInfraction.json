@@ -1,0 +1,62 @@
+{
+  "Subject": "260274b1-239d-4b2f-b5af-bf52c98090c1",
+  "Penalties": [
+    {
+      "ID": "a6e82dd9-0ba6-4e43-a07b-70b75264bc22",
+      "IssuingGameStartUnixMillis": 1795234343009,
+      "IssuingMatchID": "88a1ef29-e0d4-45d7-8220-bcb5e69a4c05",
+      "Expiry": "2027-01-05T14:15:00Z",
+      "GamesRemaining": 0,
+      "ApplyToAllPlatforms": true,
+      "ApplyToPlatforms": [
+        "pc",
+        "console"
+      ],
+      "ApplyToPlatformGroups": [
+        "pc",
+        "console"
+      ],
+      "InfractionID": "dee59049-cd18-4115-887b-f1fd8c27c42c",
+      "Origin": "pc",
+      "ForgivenessIneligible": false,
+      "IsAutomatedDetection": true,
+      "PenaltyInfo": null,
+      "DelayedPenaltyEffect": null,
+      "GameBanEffect": null,
+      "QueueDelayEffect": null,
+      "QueueRestrictionEffect": {
+        "QueueIDs": [
+          "premier",
+          "premier-seasonmatch",
+          "premier-tournament",
+          "premier-weeklypatient",
+          "premier-scrim"
+        ],
+        "RecordID": "",
+        "ExpireAtSeasonEnd": false
+      },
+      "RankedRatingPenaltyEffect": null,
+      "RiotRestrictionEffect": null,
+      "RMSNotifyEffect": null,
+      "WarningEffect": null,
+      "XPMultiplierEffect": null,
+      "PremierRestrictionEffect": {
+        "RestrictionType": "DISQUALIFIED",
+        "SeasonID": "08d281c5-4426-3aaa-3316-ebaf5f2c858a",
+        "Source": "COMMS_RESTRICTION"
+      },
+      "ResetRankEffect": null,
+      "ResetPrestigeEffect": null,
+      "RemoveRankRewardsEffect": null,
+      "RemoveAllRankRewardsEffect": null
+    }
+  ],
+  "Infractions": [
+    {
+      "ID": "dee59049-cd18-4115-887b-f1fd8c27c42c",
+      "Name": "POST_GAME_VOICE_COMMS_MISUSE_MODERATE",
+      "RatingName": "comms"
+    }
+  ],
+  "Version": 1796168004953
+}

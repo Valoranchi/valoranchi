@@ -179,9 +179,10 @@ export class AccountProgressionBuilder {
       const issuedAt = p.IssuingGameStartUnixMillis;
       const warning = p.WarningEffect;
       const restriction = p.RiotRestrictionEffect;
+      const infraction = raw.Infractions?.find((item) => item.ID === p.InfractionID);
       return {
         id: p.ID,
-        reason: p.Reason ?? restriction?.RestrictionReason ?? "",
+        reason: p.Reason || restriction?.RestrictionReason || infraction?.Name || "",
         expiresAt: p.Expiry,
         issuedAt:
           typeof issuedAt === "number" && issuedAt > 0 ? new Date(issuedAt).toISOString() : null,
@@ -193,6 +194,9 @@ export class AccountProgressionBuilder {
           : null,
         restriction: restriction?.RestrictionType
           ? { type: restriction.RestrictionType, reason: restriction.RestrictionReason ?? "" }
+          : null,
+        infraction: infraction
+          ? { name: infraction.Name, rating: infraction.RatingName ?? null }
           : null,
         effects: Object.entries(p)
           .filter(([key, value]) => key.endsWith("Effect") && value !== undefined && value !== null)

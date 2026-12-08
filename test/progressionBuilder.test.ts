@@ -481,8 +481,36 @@ describe("AccountProgressionBuilder.buildPenalties", () => {
       queueIds: ["competitive"],
       warning: { type: "AFK", tier: 1 },
       restriction: { type: "chat", reason: "Harassment" },
+      infraction: null,
       effects: ["QueueRestriction", "Warning", "RiotRestriction", "XPMultiplier"],
     });
+  });
+
+  it("names the infraction behind a penalty and uses it as the reason", () => {
+    const [penalty] = AccountProgressionBuilder.buildPenalties(
+      fixture<RiotPenaltiesResponse>("penaltiesWithInfraction"),
+    );
+    expect(penalty?.infraction).toEqual({
+      name: "POST_GAME_VOICE_COMMS_MISUSE_MODERATE",
+      rating: "comms",
+    });
+    expect(penalty?.reason).toBe("POST_GAME_VOICE_COMMS_MISUSE_MODERATE");
+    expect(penalty?.effects).toContain("QueueRestriction");
+    expect(penalty?.effects).toContain("PremierRestriction");
+  });
+
+  it("skips an empty reason and falls back to the next source", () => {
+    const [penalty] = AccountProgressionBuilder.buildPenalties({
+      Penalties: [
+        {
+          ID: "pen-empty",
+          Expiry: "2026-11-20T00:00:00Z",
+          Reason: "",
+          RiotRestrictionEffect: { RestrictionType: "chat", RestrictionReason: "Harassment" },
+        },
+      ],
+    });
+    expect(penalty?.reason).toBe("Harassment");
   });
 
   it("fills the optional fields when Riot only sends the id and the expiry", () => {
@@ -499,6 +527,7 @@ describe("AccountProgressionBuilder.buildPenalties", () => {
       queueIds: [],
       warning: null,
       restriction: null,
+      infraction: null,
       effects: [],
     });
   });

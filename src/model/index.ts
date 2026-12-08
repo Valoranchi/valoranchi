@@ -571,6 +571,7 @@ export type Penalty = {
   queueIds: string[];
   warning: { type: string; tier: number } | null;
   restriction: { type: string; reason: string } | null;
+  infraction: { name: string; rating: string | null } | null;
   effects: string[];
 };
 

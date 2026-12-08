@@ -870,6 +870,12 @@ export interface RiotAgentMasteryMatchResponse {
   Delta: RiotAgentMasteryDelta;
 }
 
+export interface RiotPenaltyInfraction {
+  ID: string;
+  Name: string;
+  RatingName?: string;
+}
+
 export interface RiotPenaltyItem {
   ID: string;
   Expiry: string;
@@ -878,7 +884,10 @@ export interface RiotPenaltyItem {
   IssuingMatchID?: string;
   GamesRemaining?: number;
   ApplyToAllPlatforms?: boolean;
+  InfractionID?: string;
+  IsAutomatedDetection?: boolean;
   QueueRestrictionEffect?: { QueueIDs: string[] };
+  PremierRestrictionEffect?: { RestrictionType: string; SeasonID?: string; Source?: string } | null;
   QueueDelayEffect?: Record<string, unknown>;
   RankedRRPenalizedEffect?: Record<string, unknown>;
   RiotRestrictionEffect?: { RestrictionType: string; RestrictionReason: string };
@@ -892,7 +901,7 @@ export interface RiotPenaltyItem {
 export interface RiotPenaltiesResponse {
   Subject?: string;
   Penalties: RiotPenaltyItem[];
-  Infractions?: unknown[];
+  Infractions?: RiotPenaltyInfraction[];
   Version?: number;
 }
 
