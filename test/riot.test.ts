@@ -360,8 +360,6 @@ describe("RiotApi", () => {
     await api.contractsMatch("match-1");
     await api.dailyTicketQueueConfig();
     await api.agentMastery("other-puuid");
-    await api.goldStars();
-    await api.goldStarPlayer();
 
     expect(mockGet.mock.calls.map(([url]) => url)).toEqual([
       "https://pd.na.a.pvp.net/bloomline/v0/players/puuid-1234",
@@ -370,8 +368,6 @@ describe("RiotApi", () => {
       "https://pd.na.a.pvp.net/contracts/v1/players/puuid-1234/matches/match-1",
       "https://pd.na.a.pvp.net/daily-ticket/v1/queue-config",
       "https://pd.na.a.pvp.net/bloomline/v0/players/other-puuid",
-      "https://pd.na.a.pvp.net/goldstars/v1/goldstars",
-      "https://pd.na.a.pvp.net/goldstars/v1/players/puuid-1234",
     ]);
     expect(mockGet).toHaveBeenCalledWith(
       expect.any(String),
@@ -403,6 +399,47 @@ describe("RiotApi", () => {
       { MatchIDs: ["115576361461142741", "115576361461208331"] },
       expect.objectContaining({ Authorization: "Bearer access-token-xyz" }),
     );
+  });
+
+  it("reads goldstars from the accolades route and falls back to goldstars on 404", async () => {
+    const accolades = { puuid: "puuid-1234", tempS: {}, tempM: [] };
+    const legacy = { puuid: "puuid-1234", tempS: {} };
+    const mockGet = vi.fn().mockResolvedValue(legacy);
+    const mockGetOrNull = vi.fn().mockResolvedValueOnce(accolades).mockResolvedValueOnce(null);
+    const api = new RiotApi(
+      { get: mockGet, getOrNull: mockGetOrNull } as unknown as HttpGateway,
+      session,
+    );
+
+    await expect(api.goldStarPlayer()).resolves.toEqual(accolades);
+    expect(mockGet).not.toHaveBeenCalled();
+
+    await expect(api.goldStarPlayer()).resolves.toEqual(legacy);
+    expect(mockGetOrNull.mock.calls.map(([url]) => url)).toEqual([
+      "https://pd.na.a.pvp.net/accolades/v1/players/puuid-1234",
+      "https://pd.na.a.pvp.net/accolades/v1/players/puuid-1234",
+    ]);
+    expect(mockGet).toHaveBeenCalledWith(
+      "https://pd.na.a.pvp.net/goldstars/v1/players/puuid-1234",
+      expect.any(Object),
+    );
+  });
+
+  it("reads the goldstars definitions from the accolades route", async () => {
+    const definitions = [{ id: "gold-1", tempT: 1 }];
+    const mockGet = vi.fn();
+    const mockGetOrNull = vi.fn().mockResolvedValue(definitions);
+    const api = new RiotApi(
+      { get: mockGet, getOrNull: mockGetOrNull } as unknown as HttpGateway,
+      session,
+    );
+
+    await expect(api.goldStars()).resolves.toEqual(definitions);
+    expect(mockGetOrNull).toHaveBeenCalledWith(
+      "https://pd.na.a.pvp.net/accolades/v1/accolades",
+      expect.any(Object),
+    );
+    expect(mockGet).not.toHaveBeenCalled();
   });
 
   it("encodes the match id in the progression match endpoints", async () => {

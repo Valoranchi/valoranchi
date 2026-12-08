@@ -409,11 +409,26 @@ export class RiotApi {
   }
 
   async goldStars(): Promise<RiotGoldStarsResponse> {
-    return this.get(`${this.session.endpoints.pd}/goldstars/v1/goldstars`);
+    const pd = this.session.endpoints.pd;
+    return this.accoladesOrLegacy(`${pd}/accolades/v1/accolades`, `${pd}/goldstars/v1/goldstars`);
   }
 
   async goldStarPlayer(puuid = this.session.puuid): Promise<RiotGoldStarPlayerResponse> {
-    return this.get(`${this.session.endpoints.pd}/goldstars/v1/players/${puuid}`);
+    const pd = this.session.endpoints.pd;
+    return this.accoladesOrLegacy(
+      `${pd}/accolades/v1/players/${puuid}`,
+      `${pd}/goldstars/v1/players/${puuid}`,
+    );
+  }
+
+  // Riot moved goldstars to accolades; the old route stays as a fallback.
+  private accoladesOrLegacy<T>(url: string, legacyUrl: string): Promise<T> {
+    return this.cached(`GET ${url}`, async () => {
+      const headers = this.session.headers();
+      return (
+        (await this.gateway.getOrNull<T>(url, headers)) ?? this.gateway.get<T>(legacyUrl, headers)
+      );
+    });
   }
 
   async penalties(): Promise<RiotPenaltiesResponse> {
