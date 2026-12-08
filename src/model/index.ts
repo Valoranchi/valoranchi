@@ -909,11 +909,88 @@ export type QueueConfig = {
   mapPickStrategy: string | null;
 };
 
+export type PremierDivision = { number: number; name: string; group: string };
+
+export type PremierMember = {
+  puuid: string;
+  role: "owner" | "member";
+  joinedAt: string;
+};
+
+export type PremierTeamSeason = {
+  seasonId: string;
+  enrolled: boolean;
+  conference: string;
+  division: PremierDivision;
+  provisional: boolean;
+  points: number;
+  wins: number;
+  gamesPlayed: number;
+  roundWins: number;
+  roundsPlayed: number;
+  crest: string;
+  plating: string;
+};
+
+export type PremierTeam = {
+  id: string;
+  name: string;
+  tag: string;
+  affinity: string;
+  icon: string;
+  colors: { primary: string; secondary: string; tertiary: string };
+  members: PremierMember[];
+  minimumMembersToEnroll: number;
+  season: PremierTeamSeason | null;
+};
+
+export type PremierMatch = {
+  matchId: string;
+  kind: "league" | "tournament" | "scrim";
+  startedAt: string;
+  pointsBefore: number | null;
+  pointsAfter: number | null;
+  pointsEarned: number | null;
+};
+
+export type PremierSeasonResult = {
+  seasonId: string;
+  seasonName: string | null;
+  teamName: string;
+  teamTag: string;
+  conference: string;
+  division: PremierDivision;
+  points: number;
+  crest: string;
+  championshipPointRequirement: number;
+  leagueGames: number;
+  tournamentGames: number;
+};
+
+export type PremierSeason = {
+  id: string;
+  name: string;
+  startsAt: string | null;
+  endsAt: string | null;
+  championshipPointRequirement: number;
+  flawlessPointRequirement: number;
+};
+
+export type PremierLimits = {
+  leagueMatches: number;
+  leagueMatchesPlayed: number;
+  tournaments: number;
+  tournamentsPlayed: number;
+  resetsAt: string;
+};
+
 export type Premier = {
   eligible: boolean | null;
-  roster: unknown;
-  season: unknown;
-  conferences: unknown;
+  season: PremierSeason | null;
+  team: PremierTeam | null;
+  matches: PremierMatch[];
+  history: PremierSeasonResult[];
+  limits: PremierLimits | null;
 };
 
 export type PartyInvite = {

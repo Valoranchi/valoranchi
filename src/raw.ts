@@ -84,6 +84,7 @@ export {
 } from "./client/StoreValidator.js";
 
 export { AgentStoreBuilder } from "./collection/AgentStoreBuilder.js";
+export { PremierBuilder } from "./collection/PremierBuilder.js";
 export { GoldStarsBuilder } from "./collection/GoldStarsBuilder.js";
 export { AccountProgressionBuilder } from "./collection/AccountProgressionBuilder.js";
 export { EsportsBuilder, VCT_LEAGUE_IDS } from "./collection/EsportsBuilder.js";

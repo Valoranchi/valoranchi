@@ -919,6 +919,116 @@ export interface RiotPenaltiesResponse {
   Version?: number;
 }
 
+export interface RiotPremierPlayerResponse {
+  puuid: string;
+  rosterId: string;
+}
+
+export interface RiotPremierEligibilityResponse {
+  eligible?: boolean;
+  IsEligible?: boolean;
+}
+
+export interface RiotPremierMemberResponse {
+  puuid: string;
+  role: string;
+  createdAt: number;
+}
+
+export interface RiotPremierRosterSeasonResponse {
+  id: string;
+  isEnrolled: boolean;
+  conference: string;
+  division: number;
+  isProvisionalDivision: boolean;
+  points: number;
+  wins: number;
+  gamesPlayed: number;
+  seasonMatchRoundWins: number;
+  seasonMatchRoundsPlayed: number;
+  crest: string;
+  plating: string;
+}
+
+export interface RiotPremierRosterResponse {
+  rosterId: string;
+  affinity: string;
+  name: string;
+  tag: string;
+  customization: {
+    icon: string;
+    primaryColor: string;
+    secondaryColor: string;
+    tertiaryColor: string;
+  };
+  members: RiotPremierMemberResponse[];
+  season?: RiotPremierRosterSeasonResponse | null;
+  minimumRequiredMembersForEnrollment: number;
+  matchesSinceReset: number;
+  tournamentsSinceReset: number;
+}
+
+export interface RiotPremierMatchItem {
+  matchId: string;
+  startTime: number;
+  leaguePointsBefore?: number;
+  leaguePointsAfter?: number;
+  leaguePointsEarned?: number;
+}
+
+export interface RiotPremierMatchHistoryResponse {
+  id: string;
+  leagueMatchHistory: RiotPremierMatchItem[];
+  tournamentMatchHistory: RiotPremierMatchItem[];
+  scrimMatchHistory: RiotPremierMatchItem[];
+}
+
+export interface RiotPremierCrestSeasonResponse {
+  seasonId: string;
+  rosterName: string;
+  rosterTag: string;
+  conference: string;
+  division: number;
+  points: number;
+  crest: string;
+  championshipPointRequirement: number;
+  gamesPlayedByEventType?: { LEAGUE?: number; TOURNAMENT?: number };
+}
+
+export interface RiotPremierCrestsResponse {
+  puuid: string;
+  seasons: Record<string, RiotPremierCrestSeasonResponse>;
+}
+
+export interface RiotPremierMatchLimitsResponse {
+  leagueMatchLimit: number;
+  tournamentLimit: number;
+  timeUntilNextResetSeconds: number;
+}
+
+export interface RiotPremierDivisionResponse {
+  Division: number;
+  DivisionName: string;
+  DivisionGroup: string;
+}
+
+export interface RiotPremierSeasonResponse {
+  ID: string;
+  Name: string;
+  IsActive: boolean;
+  StartTime: string;
+  EndTime: string;
+  Divisions: RiotPremierDivisionResponse[];
+  FlawlessPointRequirement: number;
+  ChampionshipPointRequirement: number;
+}
+
+export interface RiotPremierSeasonsResponse {
+  PremierSeasons: RiotPremierSeasonResponse[];
+}
+
+export type RiotPremierConferencesResponse = Record<string, unknown>;
+
 export interface RiotEsportsLeague {
   ID: string;
   Name: string;

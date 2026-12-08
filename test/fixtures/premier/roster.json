@@ -1,0 +1,551 @@
+{
+  "rosterId": "c39c1129-039d-4a78-891c-9db3de0db0d7",
+  "affinity": "latam",
+  "name": "Test Squad",
+  "tag": "TST",
+  "customization": {
+    "icon": "7776e8f4-4fdc-f7bd-177a-fa81255f6973",
+    "primaryColor": "(R=0.005605,G=0.045186,B=0.124772,A=1.000000)",
+    "secondaryColor": "(R=0.584079,G=1.000000,B=0.973446,A=1.000000)",
+    "tertiaryColor": "(R=0.052861,G=0.564712,B=0.491021,A=1.000000)"
+  },
+  "members": [
+    {
+      "puuid": "6e6e2d73-f8b8-458f-bfcd-0f6b975d5786",
+      "role": "MEMBER",
+      "roleId": 1,
+      "createdAt": 1689214777
+    },
+    {
+      "puuid": "260274b1-239d-4b2f-b5af-bf52c98090c1",
+      "role": "OWNER",
+      "roleId": 2,
+      "createdAt": 1689198359
+    },
+    {
+      "puuid": "e3335973-ab4b-427a-9b28-3a29c17d3358",
+      "role": "MEMBER",
+      "roleId": 1,
+      "createdAt": 1783033976
+    },
+    {
+      "puuid": "1cc78d9d-2aa1-4d77-8caa-3b66c3b7cbaf",
+      "role": "MEMBER",
+      "roleId": 1,
+      "createdAt": 1780120956
+    },
+    {
+      "puuid": "3708071e-e1f0-40cd-860f-6b8705cb2500",
+      "role": "MEMBER",
+      "roleId": 1,
+      "createdAt": 1781393772
+    },
+    {
+      "puuid": "b0428297-ebcf-419c-b51e-a60bda054f81",
+      "role": "MEMBER",
+      "roleId": 1,
+      "createdAt": 1785632010
+    },
+    {
+      "puuid": "a8973ce1-5f3e-4b0a-a14a-c90eab170f5f",
+      "role": "MEMBER",
+      "roleId": 1,
+      "createdAt": 1785633491
+    }
+  ],
+  "invites": [],
+  "locks": [],
+  "season": {
+    "id": "08d281c5-4426-3aaa-3316-ebaf5f2c858a",
+    "isEnrolled": false,
+    "conference": "LATAM_SOUTH",
+    "division": 18,
+    "isProvisionalDivision": true,
+    "promotionApplied": false,
+    "points": 0,
+    "wins": 0,
+    "gamesPlayed": 0,
+    "seasonMatchRoundWins": 0,
+    "seasonMatchRoundsPlayed": 0,
+    "crest": "NONE",
+    "plating": "BASIC",
+    "hasEarnedPromotionForNextSeason": false,
+    "hasEarnedPrestige": false
+  },
+  "minimumRequiredMembersForEnrollment": 5,
+  "matchesSinceReset": 0,
+  "tournamentsSinceReset": 0,
+  "version": {
+    "socialVersion": 1785635355132,
+    "premierVersion": 60
+  },
+  "updatedAt": 1785635355,
+  "createdAt": 1689198359,
+  "seasonalInfoBySeasonID": {
+    "08d281c5-4426-3aaa-3316-ebaf5f2c858a": {
+      "id": "08d281c5-4426-3aaa-3316-ebaf5f2c858a",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 18,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "1ddabfce-4199-c8c5-33ce-f2b5ce7639cd": {
+      "id": "1ddabfce-4199-c8c5-33ce-f2b5ce7639cd",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 17,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "2509fe8f-41f0-fc77-ac42-3f8b03a57e0d": {
+      "id": "2509fe8f-41f0-fc77-ac42-3f8b03a57e0d",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 19,
+      "isProvisionalDivision": false,
+      "promotionApplied": false,
+      "points": 125,
+      "wins": 1,
+      "gamesPlayed": 2,
+      "seasonMatchRoundWins": 18,
+      "seasonMatchRoundsPlayed": 40,
+      "crest": "COMPETITOR",
+      "plating": "BASIC",
+      "matches": {
+        "0af704da-23fb-470f-9826-9e9967b13a0f": {
+          "matchId": "7852d2b9-32ab-45d5-bc64-487cac7cabf6",
+          "seasonId": "2509fe8f-41f0-fc77-ac42-3f8b03a57e0d",
+          "eventId": "18de30cb-48af-4bf9-1d76-cfaf55a54080",
+          "startTime": 1752109883473,
+          "pointDeltas": {
+            "before": 0,
+            "after": 0,
+            "earned": 0
+          },
+          "outcome": "loss",
+          "opponentRosterID": "9a676e93-2698-4468-b8f4-d0ed2ca6398a"
+        },
+        "9cd18f66-b568-4646-9348-da035c6ef1a0": {
+          "matchId": "f0436755-5696-4288-8639-21701e96a661",
+          "seasonId": "2509fe8f-41f0-fc77-ac42-3f8b03a57e0d",
+          "eventId": "2342007d-4503-4449-ab64-5c8d82b07ea8",
+          "startTime": 1752198417547,
+          "pointDeltas": {
+            "before": 0,
+            "after": 100,
+            "earned": 100
+          },
+          "outcome": "win",
+          "opponentRosterID": "39571db6-3a48-4669-a42d-0c0e338b4eba"
+        },
+        "c4d78805-4e36-44df-b547-6162ddbab249": {
+          "matchId": "3c78fbef-f38e-4504-9263-fb9acffa1da9",
+          "seasonId": "2509fe8f-41f0-fc77-ac42-3f8b03a57e0d",
+          "eventId": "2342007d-4503-4449-ab64-5c8d82b07ea8",
+          "startTime": 1752457159628,
+          "pointDeltas": {
+            "before": 100,
+            "after": 125,
+            "earned": 25
+          },
+          "outcome": "loss",
+          "opponentRosterID": "25176ad0-fdec-43bd-a801-151977c25bd9"
+        }
+      },
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": true
+    },
+    "32bcad98-4779-d46e-2a4f-49932eb14bdb": {
+      "id": "32bcad98-4779-d46e-2a4f-49932eb14bdb",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 18,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "4a519585-4a9a-3972-0451-fb9f476e9119": {
+      "id": "4a519585-4a9a-3972-0451-fb9f476e9119",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 17,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "579a3504-407d-a2d0-61e8-6e9a1a48019d": {
+      "id": "579a3504-407d-a2d0-61e8-6e9a1a48019d",
+      "isEnrolled": true,
+      "conference": "LATAM_SOUTH",
+      "division": 13,
+      "isProvisionalDivision": false,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "5ff0bbeb-434b-6fea-feee-5bbf9a744d54": {
+      "id": "5ff0bbeb-434b-6fea-feee-5bbf9a744d54",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 17,
+      "isProvisionalDivision": false,
+      "promotionApplied": false,
+      "points": 225,
+      "wins": 1,
+      "gamesPlayed": 6,
+      "seasonMatchRoundWins": 47,
+      "seasonMatchRoundsPlayed": 123,
+      "crest": "COMPETITOR",
+      "plating": "BASIC",
+      "matches": {
+        "5c22bd53-bbf1-4774-9509-4d6a6ed1a1ee": {
+          "matchId": "c3329354-5d1f-4ef2-8092-272e66a0a0f8",
+          "seasonId": "5ff0bbeb-434b-6fea-feee-5bbf9a744d54",
+          "eventId": "fd679b7c-4575-fbc1-b5ad-70b35eb42afe",
+          "startTime": 1783906455709,
+          "pointDeltas": {
+            "before": 150,
+            "after": 175,
+            "earned": 25
+          },
+          "outcome": "loss",
+          "opponentRosterID": "f7ec4ed8-7a36-4219-8b5b-3c6edc0a0f1a"
+        },
+        "81011477-8419-40f8-b693-bc025a03e436": {
+          "matchId": "a46eebf4-827f-4916-a10f-cad060c1245c",
+          "seasonId": "5ff0bbeb-434b-6fea-feee-5bbf9a744d54",
+          "eventId": "873f6487-4c91-59bc-9381-e89262bac3d5",
+          "startTime": 1785635354989,
+          "pointDeltas": {
+            "before": 200,
+            "after": 225,
+            "earned": 25
+          },
+          "outcome": "loss",
+          "opponentRosterID": "b39830d7-965e-442c-be25-71d1f312db48"
+        },
+        "a52890c5-c4b3-4947-a7bd-a30dd17d6c9b": {
+          "matchId": "128d235a-3b20-4285-a9ce-59a318baa96a",
+          "seasonId": "5ff0bbeb-434b-6fea-feee-5bbf9a744d54",
+          "eventId": "fd679b7c-4575-fbc1-b5ad-70b35eb42afe",
+          "startTime": 1783647014846,
+          "pointDeltas": {
+            "before": 50,
+            "after": 150,
+            "earned": 100
+          },
+          "outcome": "win",
+          "opponentRosterID": "d8962f5c-7f39-495b-bfb7-ea82114f9158"
+        },
+        "e4a52e66-19e0-429d-bddb-f72af90c0b08": {
+          "matchId": "ce6b0eaa-0fe7-47f6-a514-bad52c8a79ec",
+          "seasonId": "5ff0bbeb-434b-6fea-feee-5bbf9a744d54",
+          "eventId": "5a1c42eb-43e8-fbea-a38b-4fbb6a2280b4",
+          "startTime": 1783213320101,
+          "pointDeltas": {
+            "before": 25,
+            "after": 50,
+            "earned": 25
+          },
+          "outcome": "loss",
+          "opponentRosterID": "3f58e417-fdf8-4949-8ab1-3766a15e37df"
+        },
+        "e5fcd2c5-b2be-4493-895d-4752a8565165": {
+          "matchId": "aefc2409-9766-452b-9076-0d019ee7716a",
+          "seasonId": "5ff0bbeb-434b-6fea-feee-5bbf9a744d54",
+          "eventId": "873f6487-4c91-59bc-9381-e89262bac3d5",
+          "startTime": 1785633645061,
+          "pointDeltas": {
+            "before": 175,
+            "after": 200,
+            "earned": 25
+          },
+          "outcome": "loss",
+          "opponentRosterID": "7a849e57-e3cc-4bd4-9693-3befa3354861"
+        },
+        "f162bda4-8325-4da3-b1b2-050acd688964": {
+          "matchId": "cd0e8fe3-b152-4040-bde6-8222f0705b70",
+          "seasonId": "5ff0bbeb-434b-6fea-feee-5bbf9a744d54",
+          "eventId": "5a1c42eb-43e8-fbea-a38b-4fbb6a2280b4",
+          "startTime": 1783043100006,
+          "pointDeltas": {
+            "before": 0,
+            "after": 25,
+            "earned": 25
+          },
+          "outcome": "loss",
+          "opponentRosterID": "e77e6464-f30e-48fe-9665-5cd856814124"
+        }
+      },
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": true
+    },
+    "6969a108-4507-0e0a-7619-dbba5ae3f534": {
+      "id": "6969a108-4507-0e0a-7619-dbba5ae3f534",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 17,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "6f067888-4acd-15a4-93a4-a2a11ac4d279": {
+      "id": "6f067888-4acd-15a4-93a4-a2a11ac4d279",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 14,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "756637c1-482a-b8a0-0380-488538b2ea12": {
+      "id": "756637c1-482a-b8a0-0380-488538b2ea12",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 16,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "87bb58e8-44ea-28da-fb47-0ea7a91d769e": {
+      "id": "87bb58e8-44ea-28da-fb47-0ea7a91d769e",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 14,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "91be4c20-439d-8e24-f577-4ca8a98e8dc8": {
+      "id": "91be4c20-439d-8e24-f577-4ca8a98e8dc8",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 17,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "999a10b9-42ff-dc53-4f1a-c9a2787769b6": {
+      "id": "999a10b9-42ff-dc53-4f1a-c9a2787769b6",
+      "isEnrolled": true,
+      "conference": "LATAM_SOUTH",
+      "division": 13,
+      "isProvisionalDivision": false,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "a1c4f86c-49fa-97bd-019b-aa8754ca7a83": {
+      "id": "a1c4f86c-49fa-97bd-019b-aa8754ca7a83",
+      "isEnrolled": true,
+      "conference": "LATAM_SOUTH",
+      "division": 13,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "bbd57f53-411f-08af-99a0-e1ab9f6f2e81": {
+      "id": "bbd57f53-411f-08af-99a0-e1ab9f6f2e81",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 14,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "c16b752b-494b-7d2a-059b-2c97e837d74b": {
+      "id": "c16b752b-494b-7d2a-059b-2c97e837d74b",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 13,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "d4a2a4e1-4192-7b86-49fd-64a34696ab8a": {
+      "id": "d4a2a4e1-4192-7b86-49fd-64a34696ab8a",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 11,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "e71652f4-4dac-35df-3914-b187e9172b90": {
+      "id": "e71652f4-4dac-35df-3914-b187e9172b90",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 17,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "ecf387b5-42d8-655e-db2e-58a1dd71ee64": {
+      "id": "ecf387b5-42d8-655e-db2e-58a1dd71ee64",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 17,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    },
+    "f0efd645-44a6-f155-5f87-819f25fdbd36": {
+      "id": "f0efd645-44a6-f155-5f87-819f25fdbd36",
+      "isEnrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": 11,
+      "isProvisionalDivision": true,
+      "promotionApplied": false,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "seasonMatchRoundWins": 0,
+      "seasonMatchRoundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC",
+      "hasEarnedPromotionForNextSeason": false,
+      "hasEarnedPrestige": false
+    }
+  },
+  "prestige": {
+    "earnedPrestige": false,
+    "plating": "BASIC"
+  }
+}

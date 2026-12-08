@@ -1,0 +1,33 @@
+{
+  "id": "c39c1129-039d-4a78-891c-9db3de0db0d7",
+  "leagueMatchHistory": [
+    {
+      "matchId": "043ced5e-6086-41a5-9c04-a35dfa837742",
+      "leaguePointsBefore": 200,
+      "leaguePointsAfter": 225,
+      "leaguePointsEarned": 25,
+      "startTime": 1785635354989
+    },
+    {
+      "matchId": "897503ea-082a-45b1-9a78-93531f4d70f9",
+      "leaguePointsBefore": 175,
+      "leaguePointsAfter": 200,
+      "leaguePointsEarned": 25,
+      "startTime": 1785633645061
+    },
+    {
+      "matchId": "2cc22ca0-d9a3-4632-a46d-5c2668adfff2",
+      "leaguePointsBefore": 150,
+      "leaguePointsAfter": 175,
+      "leaguePointsEarned": 25,
+      "startTime": 1783906455709
+    }
+  ],
+  "tournamentMatchHistory": [],
+  "scrimMatchHistory": [
+    {
+      "matchId": "f8c190c7-38a0-491c-a93d-d587f5dabe31",
+      "startTime": 1752109883473
+    }
+  ]
+}

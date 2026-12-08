@@ -1,0 +1,463 @@
+{
+  "PremierSeasons": [
+    {
+      "ID": "2509fe8f-41f0-fc77-ac42-3f8b03a57e0d",
+      "Name": "Stage V25A4",
+      "PreviousPremierSeasonID": "6969a108-4507-0e0a-7619-dbba5ae3f534",
+      "NextPremierSeasonID": "32bcad98-4779-d46e-2a4f-49932eb14bdb",
+      "IsActive": false,
+      "StartTime": "2025-06-25T13:15:00Z",
+      "EndTime": "2025-08-20T13:15:00Z",
+      "Divisions": [
+        {
+          "Division": 0,
+          "DivisionName": "UNSEEDED",
+          "DivisionGroup": "UNSEEDED",
+          "EventPresetName": ""
+        },
+        {
+          "Division": 1,
+          "DivisionName": "OPEN 1",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 2,
+          "DivisionName": "OPEN 2",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 3,
+          "DivisionName": "OPEN 3",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 4,
+          "DivisionName": "OPEN 4",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 5,
+          "DivisionName": "OPEN 5",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 6,
+          "DivisionName": "INTERMEDIATE 1",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 7,
+          "DivisionName": "INTERMEDIATE 2",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 8,
+          "DivisionName": "INTERMEDIATE 3",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 9,
+          "DivisionName": "INTERMEDIATE 4",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 10,
+          "DivisionName": "INTERMEDIATE 5",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 11,
+          "DivisionName": "ADVANCED 1",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 12,
+          "DivisionName": "ADVANCED 2",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 13,
+          "DivisionName": "ADVANCED 3",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 14,
+          "DivisionName": "ADVANCED 4",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 15,
+          "DivisionName": "ADVANCED 5",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 16,
+          "DivisionName": "ELITE 1",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 17,
+          "DivisionName": "ELITE 2",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 18,
+          "DivisionName": "ELITE 3",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 19,
+          "DivisionName": "ELITE 4",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 20,
+          "DivisionName": "ELITE 5",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 21,
+          "DivisionName": "CONTENDER",
+          "DivisionGroup": "CONTENDER",
+          "EventPresetName": "PRO"
+        },
+        {
+          "Division": 22,
+          "DivisionName": "INVITE",
+          "DivisionGroup": "INVITE",
+          "EventPresetName": "PRO"
+        }
+      ],
+      "FlawlessPointRequirement": 1400,
+      "ChampionshipPointRequirement": 600,
+      "EnrollmentPhaseStartDateTime": "0001-01-01T00:00:00Z",
+      "EnrollmentPhaseEndDateTime": "0001-01-01T00:00:00Z"
+    },
+    {
+      "ID": "5ff0bbeb-434b-6fea-feee-5bbf9a744d54",
+      "Name": "Stage V26A4",
+      "PreviousPremierSeasonID": "e71652f4-4dac-35df-3914-b187e9172b90",
+      "NextPremierSeasonID": "91be4c20-439d-8e24-f577-4ca8a98e8dc8",
+      "IsActive": false,
+      "StartTime": "2026-06-23T13:15:00Z",
+      "EndTime": "2026-08-18T13:15:00Z",
+      "Divisions": [
+        {
+          "Division": 0,
+          "DivisionName": "UNSEEDED",
+          "DivisionGroup": "UNSEEDED",
+          "EventPresetName": ""
+        },
+        {
+          "Division": 1,
+          "DivisionName": "OPEN 1",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 2,
+          "DivisionName": "OPEN 2",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 3,
+          "DivisionName": "OPEN 3",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 4,
+          "DivisionName": "OPEN 4",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 5,
+          "DivisionName": "OPEN 5",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 6,
+          "DivisionName": "INTERMEDIATE 1",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 7,
+          "DivisionName": "INTERMEDIATE 2",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 8,
+          "DivisionName": "INTERMEDIATE 3",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 9,
+          "DivisionName": "INTERMEDIATE 4",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 10,
+          "DivisionName": "INTERMEDIATE 5",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 11,
+          "DivisionName": "ADVANCED 1",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 12,
+          "DivisionName": "ADVANCED 2",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 13,
+          "DivisionName": "ADVANCED 3",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 14,
+          "DivisionName": "ADVANCED 4",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 15,
+          "DivisionName": "ADVANCED 5",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 16,
+          "DivisionName": "ELITE 1",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 17,
+          "DivisionName": "ELITE 2",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 18,
+          "DivisionName": "ELITE 3",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 19,
+          "DivisionName": "ELITE 4",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 20,
+          "DivisionName": "ELITE 5",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 21,
+          "DivisionName": "CONTENDER",
+          "DivisionGroup": "CONTENDER",
+          "EventPresetName": "PRO"
+        },
+        {
+          "Division": 22,
+          "DivisionName": "INVITE",
+          "DivisionGroup": "INVITE",
+          "EventPresetName": "PRO"
+        }
+      ],
+      "FlawlessPointRequirement": 1400,
+      "ChampionshipPointRequirement": 600,
+      "EnrollmentPhaseStartDateTime": "0001-01-01T00:00:00Z",
+      "EnrollmentPhaseEndDateTime": "0001-01-01T00:00:00Z"
+    },
+    {
+      "ID": "08d281c5-4426-3aaa-3316-ebaf5f2c858a",
+      "Name": "Stage V26A6",
+      "PreviousPremierSeasonID": "91be4c20-439d-8e24-f577-4ca8a98e8dc8",
+      "NextPremierSeasonID": "00000000-0000-0000-0000-000000000000",
+      "IsActive": true,
+      "StartTime": "2026-10-13T13:15:00Z",
+      "EndTime": "2027-01-05T14:15:00Z",
+      "Divisions": [
+        {
+          "Division": 0,
+          "DivisionName": "UNSEEDED",
+          "DivisionGroup": "UNSEEDED",
+          "EventPresetName": ""
+        },
+        {
+          "Division": 1,
+          "DivisionName": "OPEN 1",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 2,
+          "DivisionName": "OPEN 2",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 3,
+          "DivisionName": "OPEN 3",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 4,
+          "DivisionName": "OPEN 4",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 5,
+          "DivisionName": "OPEN 5",
+          "DivisionGroup": "OPEN",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 6,
+          "DivisionName": "INTERMEDIATE 1",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 7,
+          "DivisionName": "INTERMEDIATE 2",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 8,
+          "DivisionName": "INTERMEDIATE 3",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 9,
+          "DivisionName": "INTERMEDIATE 4",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 10,
+          "DivisionName": "INTERMEDIATE 5",
+          "DivisionGroup": "INTERMEDIATE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 11,
+          "DivisionName": "ADVANCED 1",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 12,
+          "DivisionName": "ADVANCED 2",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 13,
+          "DivisionName": "ADVANCED 3",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 14,
+          "DivisionName": "ADVANCED 4",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 15,
+          "DivisionName": "ADVANCED 5",
+          "DivisionGroup": "ADVANCED",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 16,
+          "DivisionName": "ELITE 1",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 17,
+          "DivisionName": "ELITE 2",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 18,
+          "DivisionName": "ELITE 3",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 19,
+          "DivisionName": "ELITE 4",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 20,
+          "DivisionName": "ELITE 5",
+          "DivisionGroup": "ELITE",
+          "EventPresetName": "REGULAR"
+        },
+        {
+          "Division": 21,
+          "DivisionName": "CONTENDER",
+          "DivisionGroup": "CONTENDER",
+          "EventPresetName": "PRO"
+        },
+        {
+          "Division": 22,
+          "DivisionName": "INVITE",
+          "DivisionGroup": "INVITE",
+          "EventPresetName": "PRO"
+        }
+      ],
+      "FlawlessPointRequirement": 1400,
+      "ChampionshipPointRequirement": 600,
+      "EnrollmentPhaseStartDateTime": "0001-01-01T00:00:00Z",
+      "EnrollmentPhaseEndDateTime": "0001-01-01T00:00:00Z"
+    }
+  ]
+}

@@ -38,6 +38,14 @@ import type {
   RiotPartyPlayerResponse,
   RiotPartyResponse,
   RiotPenaltiesResponse,
+  RiotPremierConferencesResponse,
+  RiotPremierCrestsResponse,
+  RiotPremierEligibilityResponse,
+  RiotPremierMatchHistoryResponse,
+  RiotPremierMatchLimitsResponse,
+  RiotPremierPlayerResponse,
+  RiotPremierRosterResponse,
+  RiotPremierSeasonsResponse,
   RiotPregameMatchResponse,
   RiotPregamePlayerResponse,
   RiotQueueConfigsResponse,
@@ -598,21 +606,39 @@ export class RiotApi {
     return this.get(url);
   }
 
-  async premierPlayer(puuid = this.session.puuid): Promise<unknown> {
+  async premierPlayer(puuid = this.session.puuid): Promise<RiotPremierPlayerResponse> {
     return this.get(`${this.session.endpoints.pd}/premier/v2/players/${puuid}`);
   }
 
-  async premierEligibility(): Promise<unknown> {
+  async premierEligibility(): Promise<RiotPremierEligibilityResponse> {
     return this.get(`${this.session.endpoints.pd}/premier/v1/player/eligibility`);
   }
 
-  async premierActiveSeason(region = this.session.region): Promise<unknown> {
+  async premierRoster(rosterId: string): Promise<RiotPremierRosterResponse> {
     return this.get(
-      `${this.session.endpoints.pd}/premier/v1/affinities/${region}/premier-seasons/active`,
+      `${this.session.endpoints.pd}/premier/v2/rosters/${encodeURIComponent(rosterId)}`,
     );
   }
 
-  async premierConferences(region = this.session.region): Promise<unknown> {
+  async premierRosterMatches(rosterId: string): Promise<RiotPremierMatchHistoryResponse> {
+    return this.get(
+      `${this.session.endpoints.pd}/premier/v1/rosters/${encodeURIComponent(rosterId)}/matchhistory`,
+    );
+  }
+
+  async premierCrests(puuid = this.session.puuid): Promise<RiotPremierCrestsResponse> {
+    return this.get(`${this.session.endpoints.pd}/premier/v2/players/${puuid}/crests`);
+  }
+
+  async premierMatchLimits(): Promise<RiotPremierMatchLimitsResponse> {
+    return this.get(`${this.session.endpoints.pd}/premier/v1/matchlimitinfo`);
+  }
+
+  async premierSeasons(region = this.session.region): Promise<RiotPremierSeasonsResponse> {
+    return this.get(`${this.session.endpoints.pd}/premier/v1/affinities/${region}/premier-seasons`);
+  }
+
+  async premierConferences(region = this.session.region): Promise<RiotPremierConferencesResponse> {
     return this.get(`${this.session.endpoints.pd}/premier/v1/affinities/${region}/conferences`);
   }
 }

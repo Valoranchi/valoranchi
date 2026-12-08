@@ -2,6 +2,7 @@ import { ContentBuilder } from "../collection/ContentBuilder.js";
 import { LeaderboardBuilder } from "../collection/LeaderboardBuilder.js";
 import { MatchBuilder } from "../collection/MatchBuilder.js";
 import { MmrBuilder } from "../collection/MmrBuilder.js";
+import { PremierBuilder } from "../collection/PremierBuilder.js";
 import type {
   Content,
   Leaderboard,
@@ -226,28 +227,26 @@ export class MatchService implements MatchesApi {
   async premier(): Promise<Premier> {
     const session = await this.context.sessions.session();
     const api = this.context.api(session);
-    const [eligibility, roster, activeSeason, conferences] = await Promise.all([
-      api.premierEligibility().catch(() => null),
+    const [player, eligibility, seasons, crests, matchLimits] = await Promise.all([
       api.premierPlayer().catch(() => null),
-      api.premierActiveSeason().catch(() => null),
-      api.premierConferences().catch(() => null),
+      api.premierEligibility().catch(() => null),
+      api.premierSeasons().catch(() => null),
+      api.premierCrests().catch(() => null),
+      api.premierMatchLimits().catch(() => null),
     ]);
 
-    const eligRecord = eligibility as Record<string, unknown> | null;
-    const isEligible = eligRecord
-      ? typeof eligRecord.eligible === "boolean"
-        ? eligRecord.eligible
-        : typeof eligRecord.IsEligible === "boolean"
-          ? eligRecord.IsEligible
-          : true
-      : null;
+    const rosterId = PremierBuilder.rosterIdOf(player);
+    const [roster, rosterMatches] = rosterId
+      ? await Promise.all([
+          api.premierRoster(rosterId).catch(() => null),
+          api.premierRosterMatches(rosterId).catch(() => null),
+        ])
+      : [null, null];
 
-    return {
-      eligible: isEligible,
-      roster,
-      season: activeSeason,
-      conferences,
-    };
+    return PremierBuilder.build(
+      { player, eligibility, seasons, crests, matchLimits, roster, rosterMatches },
+      Date.now(),
+    );
   }
 
   async validateSelectAgent(
