@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-08
+
 ### Added
 
 - Accolades are read from the `/accolades/v1/` route that Riot now uses for goldstars. The old `/goldstars/v1/` route stays as a fallback when the new one is missing.
