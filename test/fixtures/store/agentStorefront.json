@@ -1,0 +1,158 @@
+{
+  "AgentStore": {
+    "AgentStoreOffers": [
+      {
+        "AgentID": "7c8a4701-4de6-9355-b254-e09bc2a34b72",
+        "StoreOffers": [
+          {
+            "OfferID": "d9c8b1e5-1c95-4c8e-9a7c-0b3fbbacfa4a",
+            "IsDirectPurchase": true,
+            "StartDate": "2020-06-02T00:00:00Z",
+            "Cost": {
+              "85ad13f7-3d1b-5128-9eb2-7cd8ee0b5741": 1000
+            },
+            "Rewards": [
+              {
+                "ItemTypeID": "01bb38e1-da47-4e6a-9b3d-945fe4655707",
+                "ItemID": "7c8a4701-4de6-9355-b254-e09bc2a34b72",
+                "Quantity": 1
+              }
+            ]
+          },
+          {
+            "OfferID": "e740bd66-f112-4592-901e-9971cde78f5a",
+            "IsDirectPurchase": true,
+            "StartDate": "2020-06-02T00:00:00Z",
+            "Cost": {
+              "85ca954a-41f2-ce94-9b45-8ca3dd39a00d": 8000
+            },
+            "Rewards": [
+              {
+                "ItemTypeID": "01bb38e1-da47-4e6a-9b3d-945fe4655707",
+                "ItemID": "7c8a4701-4de6-9355-b254-e09bc2a34b72",
+                "Quantity": 1
+              }
+            ]
+          },
+          {
+            "OfferID": "4c0fb674-4635-48c8-bb09-70e349b98c3a",
+            "IsDirectPurchase": true,
+            "StartDate": "2020-06-02T00:00:00Z",
+            "Cost": {
+              "f08d4ae3-939c-4576-ab26-09ce1f23bb37": 1
+            },
+            "Rewards": [
+              {
+                "ItemTypeID": "01bb38e1-da47-4e6a-9b3d-945fe4655707",
+                "ItemID": "7c8a4701-4de6-9355-b254-e09bc2a34b72",
+                "Quantity": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "AgentID": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf",
+        "StoreOffers": [
+          {
+            "OfferID": "7bc4f6a9-9346-4724-9e42-132e2895d6ee",
+            "IsDirectPurchase": true,
+            "StartDate": "2020-06-02T00:00:00Z",
+            "Cost": {
+              "85ad13f7-3d1b-5128-9eb2-7cd8ee0b5741": 1000
+            },
+            "Rewards": [
+              {
+                "ItemTypeID": "01bb38e1-da47-4e6a-9b3d-945fe4655707",
+                "ItemID": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf",
+                "Quantity": 1
+              }
+            ]
+          },
+          {
+            "OfferID": "c671c07c-384e-49df-93f7-374cc79002e3",
+            "IsDirectPurchase": true,
+            "StartDate": "2020-06-02T00:00:00Z",
+            "Cost": {
+              "85ca954a-41f2-ce94-9b45-8ca3dd39a00d": 8000
+            },
+            "Rewards": [
+              {
+                "ItemTypeID": "01bb38e1-da47-4e6a-9b3d-945fe4655707",
+                "ItemID": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf",
+                "Quantity": 1
+              }
+            ]
+          },
+          {
+            "OfferID": "742d4d35-8038-40a2-a248-1190f2610a95",
+            "IsDirectPurchase": true,
+            "StartDate": "2020-06-02T00:00:00Z",
+            "Cost": {
+              "f08d4ae3-939c-4576-ab26-09ce1f23bb37": 1
+            },
+            "Rewards": [
+              {
+                "ItemTypeID": "01bb38e1-da47-4e6a-9b3d-945fe4655707",
+                "ItemID": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf",
+                "Quantity": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "AgentID": "5f8d3a7f-467b-97f3-062c-13acf203c006",
+        "StoreOffers": [
+          {
+            "OfferID": "17a989fd-7920-4abb-b608-309214c50321",
+            "IsDirectPurchase": true,
+            "StartDate": "2020-06-02T00:00:00Z",
+            "Cost": {
+              "85ad13f7-3d1b-5128-9eb2-7cd8ee0b5741": 1000
+            },
+            "Rewards": [
+              {
+                "ItemTypeID": "01bb38e1-da47-4e6a-9b3d-945fe4655707",
+                "ItemID": "5f8d3a7f-467b-97f3-062c-13acf203c006",
+                "Quantity": 1
+              }
+            ]
+          },
+          {
+            "OfferID": "5ff020cd-033f-4c8c-950e-be4df75529ed",
+            "IsDirectPurchase": true,
+            "StartDate": "2020-06-02T00:00:00Z",
+            "Cost": {
+              "85ca954a-41f2-ce94-9b45-8ca3dd39a00d": 8000
+            },
+            "Rewards": [
+              {
+                "ItemTypeID": "01bb38e1-da47-4e6a-9b3d-945fe4655707",
+                "ItemID": "5f8d3a7f-467b-97f3-062c-13acf203c006",
+                "Quantity": 1
+              }
+            ]
+          },
+          {
+            "OfferID": "9373a511-4667-4ed3-bb1f-ebca510f5152",
+            "IsDirectPurchase": true,
+            "StartDate": "2020-06-02T00:00:00Z",
+            "Cost": {
+              "f08d4ae3-939c-4576-ab26-09ce1f23bb37": 1
+            },
+            "Rewards": [
+              {
+                "ItemTypeID": "01bb38e1-da47-4e6a-9b3d-945fe4655707",
+                "ItemID": "5f8d3a7f-467b-97f3-062c-13acf203c006",
+                "Quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "CurrentFeaturedAgent": "7c8a4701-4de6-9355-b254-e09bc2a34b72",
+    "NextFeaturedAgent": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04"
+  }
+}

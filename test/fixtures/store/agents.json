@@ -1,0 +1,29 @@
+[
+  {
+    "uuid": "7c8a4701-4de6-9355-b254-e09bc2a34b72",
+    "displayName": "Miks",
+    "role": {
+      "displayName": "Controller"
+    },
+    "displayIcon": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/displayicon.png",
+    "isPlayableCharacter": true
+  },
+  {
+    "uuid": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf",
+    "displayName": "Astra",
+    "role": {
+      "displayName": "Controller"
+    },
+    "displayIcon": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/displayicon.png",
+    "isPlayableCharacter": true
+  },
+  {
+    "uuid": "5f8d3a7f-467b-97f3-062c-13acf203c006",
+    "displayName": "Breach",
+    "role": {
+      "displayName": "Initiator"
+    },
+    "displayIcon": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/displayicon.png",
+    "isPlayableCharacter": true
+  }
+]

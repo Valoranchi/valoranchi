@@ -8,6 +8,7 @@ import type {
   RiotGoldStarsResponse,
   RiotAgentMasteryMatchResponse,
   RiotAgentMasteryResponse,
+  RiotAgentStorefrontResponse,
   RiotClientConfigResponse,
   RiotCompetitiveUpdatesResponse,
   RiotContentResponse,
@@ -107,6 +108,10 @@ export class RiotApi {
     return this.cached(`POST ${url}`, () =>
       this.gateway.post<RiotStorefrontResponse>(url, {}, this.session.headers()),
     );
+  }
+
+  async agentStorefront(): Promise<RiotAgentStorefrontResponse> {
+    return this.get(`${this.session.endpoints.pd}/store/v1/storefronts/agent`);
   }
 
   async names(puuids: string[]): Promise<RiotNameResponse[]> {

@@ -13,6 +13,15 @@ import type {
 } from "../model/index.js";
 import { ENTITLEMENT_ITEM_TYPES, type RiotEntitlementsResponse } from "../riot/types.js";
 
+export function ownedAgentUuids(entitlements: RiotEntitlementsResponse): Set<string> {
+  const agentType = ENTITLEMENT_ITEM_TYPES.agent.toLowerCase();
+  return new Set(
+    entitlements.EntitlementsByTypes.filter(
+      (group) => group.ItemTypeID.toLowerCase() === agentType,
+    ).flatMap((group) => group.Entitlements.map((item) => item.ItemID.toLowerCase())),
+  );
+}
+
 interface EntitlementSets {
   skinLevels: Set<string>;
   skinChromas: Set<string>;
@@ -207,7 +216,6 @@ export class CollectionBuilder {
   private extractEntitlementSets(entitlements: RiotEntitlementsResponse): EntitlementSets {
     const skinLevels = new Set<string>();
     const skinChromas = new Set<string>();
-    const agents = new Set<string>();
     const buddyLevels = new Map<string, number>();
     const cards = new Set<string>();
     const titles = new Set<string>();
@@ -221,8 +229,6 @@ export class CollectionBuilder {
           skinLevels.add(itemId);
         } else if (typeId === ENTITLEMENT_ITEM_TYPES.skinChroma.toLowerCase()) {
           skinChromas.add(itemId);
-        } else if (typeId === ENTITLEMENT_ITEM_TYPES.agent.toLowerCase()) {
-          agents.add(itemId);
         } else if (typeId === ENTITLEMENT_ITEM_TYPES.buddy.toLowerCase()) {
           buddyLevels.set(itemId, (buddyLevels.get(itemId) ?? 0) + 1);
         } else if (typeId === ENTITLEMENT_ITEM_TYPES.playerCard.toLowerCase()) {
@@ -235,6 +241,14 @@ export class CollectionBuilder {
       }
     }
 
-    return { skinLevels, skinChromas, agents, buddyLevels, cards, titles, sprays };
+    return {
+      skinLevels,
+      skinChromas,
+      agents: ownedAgentUuids(entitlements),
+      buddyLevels,
+      cards,
+      titles,
+      sprays,
+    };
   }
 }

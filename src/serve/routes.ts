@@ -402,6 +402,21 @@ export const ROUTE_DEFINITIONS: RouteDefinition[] = [
   {
     method: "GET",
     namespace: "store",
+    action: "agents",
+    path: "/api/store/agents",
+    summary: "Get the agent storefront with prices and ownership",
+    responseSchema: "AgentStore",
+    params: [
+      {
+        name: "language",
+        type: "string",
+        description: "Locale code for localized agent names",
+      },
+    ],
+  },
+  {
+    method: "GET",
+    namespace: "store",
     action: "order",
     path: "/api/store/order",
     summary: "Get store order details",
@@ -1457,6 +1472,8 @@ export async function dispatchApiRoute(
         return client.store.current({ language: query.language });
       case "offers":
         return client.store.offers();
+      case "agents":
+        return client.store.agents({ language: query.language });
       case "order":
         return client.store.order(query.id);
       case "history":

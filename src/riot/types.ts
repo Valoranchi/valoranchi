@@ -14,6 +14,7 @@ export const CURRENCY_UUIDS = {
   valorantPoints: "85ad13f7-3d1b-5128-9eb2-7cd8ee0b5741",
   radianite: "e59aa87c-4cbf-517a-5983-6e81511be9b7",
   kingdomCredits: "85ca954a-41f2-ce94-9b45-8ca3dd39a00d",
+  agentTokens: "f08d4ae3-939c-4576-ab26-09ce1f23bb37",
 } as const;
 
 export interface RiotEntitlementItem {
@@ -197,6 +198,19 @@ export interface RiotStorefrontResponse {
   UpgradeCurrencyStore?: RiotUpgradeCurrencyStore;
   AccessoryStore?: RiotAccessoryStore;
   BonusStore?: RiotBonusStore;
+}
+
+export interface RiotAgentStoreEntry {
+  AgentID: string;
+  StoreOffers: RiotStoreOffer[];
+}
+
+export interface RiotAgentStorefrontResponse {
+  AgentStore: {
+    AgentStoreOffers: RiotAgentStoreEntry[];
+    CurrentFeaturedAgent: string;
+    NextFeaturedAgent: string;
+  };
 }
 
 export interface RiotMatchHistoryItem {

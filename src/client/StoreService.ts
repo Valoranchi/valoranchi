@@ -1,7 +1,9 @@
-import { CollectionBuilder } from "../collection/CollectionBuilder.js";
+import { AgentStoreBuilder } from "../collection/AgentStoreBuilder.js";
+import { CollectionBuilder, ownedAgentUuids } from "../collection/CollectionBuilder.js";
 import { StoreBuilder } from "../collection/StoreBuilder.js";
 import { StoreOffersBuilder } from "../collection/StoreOffersBuilder.js";
 import type {
+  AgentStore,
   CatalogSkin,
   Offer,
   Order,
@@ -59,6 +61,18 @@ export class StoreService implements StoreApi {
       this.context.catalogue(),
     ]);
     return new StoreOffersBuilder(catalogue).buildOffers(raw);
+  }
+
+  async agents(options?: { language?: string }): Promise<AgentStore> {
+    const lang = options?.language ?? this.context.language;
+    const session = await this.context.sessions.session();
+    const api = this.context.api(session);
+    const [rawStorefront, entitlements, catalogue] = await Promise.all([
+      api.agentStorefront(),
+      api.entitlements(),
+      this.context.catalogue(lang),
+    ]);
+    return AgentStoreBuilder.build(rawStorefront, catalogue, ownedAgentUuids(entitlements));
   }
 
   async validateRevealNightMarket(): Promise<{ url: string }> {

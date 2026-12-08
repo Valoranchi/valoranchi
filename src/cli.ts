@@ -75,6 +75,7 @@ Store:
   store-history    Print recorded daily store rotations [--days <n>]
   store-seen       Print when a skin was last seen in daily store (<skin>)
   offers           Print full item offers catalog and pricing
+  agent-store      Print agent storefront with prices, ownership and featured agents
   order <id>       Print store order details
   night-market-reveal Reveal night market offers (dry-run, --yes to apply)
   buy              Purchase offer or bundle (--offer <id> | --bundle <id>, requires --yes --confirm)
@@ -682,6 +683,8 @@ async function executeStandardCommand(
     }
     case "offers":
       return client.store.offers();
+    case "agent-store":
+      return client.store.agents({ language: options?.language });
     case "order":
       return client.store.order(requirePositional(pos, 1, "Usage: riotclient order <id>"));
     case "wishlist": {

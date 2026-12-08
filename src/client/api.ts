@@ -1,6 +1,7 @@
 import type {
   AccountXp,
   AgentMastery,
+  AgentStore,
   BlockedPlayer,
   CatalogSkin,
   ClientInfo,
@@ -145,6 +146,7 @@ export interface SocialApi {
 export interface StoreApi {
   current(options?: { language?: string }): Promise<Store>;
   offers(): Promise<Offer[]>;
+  agents(options?: { language?: string }): Promise<AgentStore>;
   revealNightMarket(): Promise<Store>;
   validateRevealNightMarket(): Promise<{ url: string }>;
   buy(target: BuyTarget, options?: { confirm?: boolean }): Promise<Order>;

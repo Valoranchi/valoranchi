@@ -14,6 +14,7 @@ const types = [
   "Conversation",
   "Message",
   "Store",
+  "AgentStore",
   "MatchSummary",
   "Match",
   "Mmr",

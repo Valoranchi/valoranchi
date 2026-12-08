@@ -277,6 +277,27 @@ export type RadianiteOffer = {
   discountPercent: number;
 };
 
+export type AgentPrice = {
+  valorantPoints: number | null;
+  kingdomCredits: number | null;
+  agentTokens: number | null;
+};
+
+export type AgentStoreAgent = {
+  uuid: string;
+  name: string;
+  role: string | null;
+  icon: Image;
+  owned: boolean;
+  price: AgentPrice;
+};
+
+export type AgentStore = {
+  featured: AgentStoreAgent | null;
+  next: AgentStoreAgent | null;
+  agents: AgentStoreAgent[];
+};
+
 export type Store = {
   player: Player;
   fetchedAt: string;
