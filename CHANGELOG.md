@@ -11,12 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Accolades are read from the `/accolades/v1/` route that Riot now uses for goldstars. The old `/goldstars/v1/` route stays as a fallback when the new one is missing.
 - `Penalty.infraction` names the infraction behind each penalty, with its rating when Riot gives one. `Penalty.reason` falls back to the infraction name when Riot sends no reason.
-- `client.store.agents()` returns the agent storefront: the featured and next agents, each agent's price in Valorant Points, Kingdom Credits and agent tokens, and whether the player owns it. Also available as `riotclient agent-store` and `GET /api/store/agents`.
+- `client.store.agents()` returns the agent storefront: the featured and next agents, each agent's price in Valorant Points, Kingdom Credits and agent tokens, and whether the player owns it, with the free starting agents counted as owned. Also available as `riotclient agent-store` and `GET /api/store/agents`.
 - `Premier` carries the team with its members, colors, division and season record, the team's recent matches, the results of past seasons and the match limits for the current reset window.
 
 ### Changed
 
-- `Premier` replaces its `unknown` fields with typed ones: `roster` and `conferences` are gone, and `team`, `matches`, `history` and `limits` are added. `season` is the active season.
+- `Premier` replaces its `unknown` fields with typed ones: `roster` and `conferences` are gone, and `team`, `matches`, `history` and `limits` are added. `season` is the active season. `eligible` also reads the account checks and restrictions Riot now sends, so a disqualified player is not eligible.
 - `RiotApi.premierActiveSeason()` is removed. `RiotApi.premierSeasons()` returns every season, and the active one has `IsActive`.
 
 ## [0.23.0] - 2026-12-03
