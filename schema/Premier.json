@@ -8,11 +8,344 @@
         "eligible": {
           "type": ["boolean", "null"]
         },
-        "roster": {},
-        "season": {},
-        "conferences": {}
+        "season": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PremierSeason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "team": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PremierTeam"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "matches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PremierMatch"
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PremierSeasonResult"
+          }
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PremierLimits"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
       },
-      "required": ["eligible", "roster", "season", "conferences"],
+      "required": ["eligible", "season", "team", "matches", "history", "limits"],
+      "additionalProperties": false
+    },
+    "PremierSeason": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "startsAt": {
+          "type": ["string", "null"]
+        },
+        "endsAt": {
+          "type": ["string", "null"]
+        },
+        "championshipPointRequirement": {
+          "type": "number"
+        },
+        "flawlessPointRequirement": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "startsAt",
+        "endsAt",
+        "championshipPointRequirement",
+        "flawlessPointRequirement"
+      ],
+      "additionalProperties": false
+    },
+    "PremierTeam": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "affinity": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": "string"
+            },
+            "secondary": {
+              "type": "string"
+            },
+            "tertiary": {
+              "type": "string"
+            }
+          },
+          "required": ["primary", "secondary", "tertiary"],
+          "additionalProperties": false
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PremierMember"
+          }
+        },
+        "minimumMembersToEnroll": {
+          "type": "number"
+        },
+        "season": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PremierTeamSeason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "tag",
+        "affinity",
+        "icon",
+        "colors",
+        "members",
+        "minimumMembersToEnroll",
+        "season"
+      ],
+      "additionalProperties": false
+    },
+    "PremierMember": {
+      "type": "object",
+      "properties": {
+        "puuid": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "member"]
+        },
+        "joinedAt": {
+          "type": "string"
+        }
+      },
+      "required": ["puuid", "role", "joinedAt"],
+      "additionalProperties": false
+    },
+    "PremierTeamSeason": {
+      "type": "object",
+      "properties": {
+        "seasonId": {
+          "type": "string"
+        },
+        "enrolled": {
+          "type": "boolean"
+        },
+        "conference": {
+          "type": "string"
+        },
+        "division": {
+          "$ref": "#/definitions/PremierDivision"
+        },
+        "provisional": {
+          "type": "boolean"
+        },
+        "points": {
+          "type": "number"
+        },
+        "wins": {
+          "type": "number"
+        },
+        "gamesPlayed": {
+          "type": "number"
+        },
+        "roundWins": {
+          "type": "number"
+        },
+        "roundsPlayed": {
+          "type": "number"
+        },
+        "crest": {
+          "type": "string"
+        },
+        "plating": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "seasonId",
+        "enrolled",
+        "conference",
+        "division",
+        "provisional",
+        "points",
+        "wins",
+        "gamesPlayed",
+        "roundWins",
+        "roundsPlayed",
+        "crest",
+        "plating"
+      ],
+      "additionalProperties": false
+    },
+    "PremierDivision": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        }
+      },
+      "required": ["number", "name", "group"],
+      "additionalProperties": false
+    },
+    "PremierMatch": {
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["league", "tournament", "scrim"]
+        },
+        "startedAt": {
+          "type": "string"
+        },
+        "pointsBefore": {
+          "type": ["number", "null"]
+        },
+        "pointsAfter": {
+          "type": ["number", "null"]
+        },
+        "pointsEarned": {
+          "type": ["number", "null"]
+        }
+      },
+      "required": ["matchId", "kind", "startedAt", "pointsBefore", "pointsAfter", "pointsEarned"],
+      "additionalProperties": false
+    },
+    "PremierSeasonResult": {
+      "type": "object",
+      "properties": {
+        "seasonId": {
+          "type": "string"
+        },
+        "seasonName": {
+          "type": ["string", "null"]
+        },
+        "teamName": {
+          "type": "string"
+        },
+        "teamTag": {
+          "type": "string"
+        },
+        "conference": {
+          "type": "string"
+        },
+        "division": {
+          "$ref": "#/definitions/PremierDivision"
+        },
+        "points": {
+          "type": "number"
+        },
+        "crest": {
+          "type": "string"
+        },
+        "championshipPointRequirement": {
+          "type": "number"
+        },
+        "leagueGames": {
+          "type": "number"
+        },
+        "tournamentGames": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "seasonId",
+        "seasonName",
+        "teamName",
+        "teamTag",
+        "conference",
+        "division",
+        "points",
+        "crest",
+        "championshipPointRequirement",
+        "leagueGames",
+        "tournamentGames"
+      ],
+      "additionalProperties": false
+    },
+    "PremierLimits": {
+      "type": "object",
+      "properties": {
+        "leagueMatches": {
+          "type": "number"
+        },
+        "leagueMatchesPlayed": {
+          "type": "number"
+        },
+        "tournaments": {
+          "type": "number"
+        },
+        "tournamentsPlayed": {
+          "type": "number"
+        },
+        "resetsAt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "leagueMatches",
+        "leagueMatchesPlayed",
+        "tournaments",
+        "tournamentsPlayed",
+        "resetsAt"
+      ],
       "additionalProperties": false
     }
   }

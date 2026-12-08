@@ -489,12 +489,12 @@ riotclient content
 
 ### premier
 
-Retrieves the player's Premier eligibility, team roster, season schedule, and conference placement.
-Returns null sections when the player has not enrolled in a Premier team.
+Retrieves the player's Premier eligibility, the active season, the team with its members, colors, division and season record, the team's recent matches, the results of past seasons, and the match limits for the current reset window.
+`team` is null when the player has no Premier roster, and then `matches` is empty.
 
 ```ts
 const premier = await client.matches.premier();
-console.log(premier.eligible);
+console.log(premier.team?.name, premier.limits?.leagueMatchesPlayed);
 ```
 
 ```bash
@@ -504,9 +504,76 @@ riotclient premier
 ```json
 {
   "eligible": true,
-  "roster": null,
-  "season": null,
-  "conferences": null
+  "season": {
+    "id": "08d281c5-4426-3aaa-3316-ebaf5f2c858a",
+    "name": "Stage V26A6",
+    "startsAt": "2026-10-13T13:15:00Z",
+    "endsAt": "2027-01-05T14:15:00Z",
+    "championshipPointRequirement": 600,
+    "flawlessPointRequirement": 1400
+  },
+  "team": {
+    "id": "c39c1129-039d-4a78-891c-9db3de0db0d7",
+    "name": "Test Squad",
+    "tag": "TST",
+    "affinity": "latam",
+    "icon": "7776e8f4-4fdc-f7bd-177a-fa81255f6973",
+    "colors": { "primary": "#113c63", "secondary": "#c9fffc", "tertiary": "#41c6ba" },
+    "members": [
+      {
+        "puuid": "260274b1-239d-4b2f-b5af-bf52c98090c1",
+        "role": "owner",
+        "joinedAt": "2023-07-12T21:45:59.000Z"
+      }
+    ],
+    "minimumMembersToEnroll": 5,
+    "season": {
+      "seasonId": "08d281c5-4426-3aaa-3316-ebaf5f2c858a",
+      "enrolled": false,
+      "conference": "LATAM_SOUTH",
+      "division": { "number": 18, "name": "ELITE 3", "group": "ELITE" },
+      "provisional": true,
+      "points": 0,
+      "wins": 0,
+      "gamesPlayed": 0,
+      "roundWins": 0,
+      "roundsPlayed": 0,
+      "crest": "NONE",
+      "plating": "BASIC"
+    }
+  },
+  "matches": [
+    {
+      "matchId": "043ced5e-6086-41a5-9c04-a35dfa837742",
+      "kind": "league",
+      "startedAt": "2026-08-02T01:49:14.989Z",
+      "pointsBefore": 200,
+      "pointsAfter": 225,
+      "pointsEarned": 25
+    }
+  ],
+  "history": [
+    {
+      "seasonId": "5ff0bbeb-434b-6fea-feee-5bbf9a744d54",
+      "seasonName": "Stage V26A4",
+      "teamName": "Test Squad",
+      "teamTag": "TST",
+      "conference": "LATAM_SOUTH",
+      "division": { "number": 17, "name": "ELITE 2", "group": "ELITE" },
+      "points": 225,
+      "crest": "COMPETITOR",
+      "championshipPointRequirement": 600,
+      "leagueGames": 6,
+      "tournamentGames": 0
+    }
+  ],
+  "limits": {
+    "leagueMatches": 2,
+    "leagueMatchesPlayed": 0,
+    "tournaments": 1,
+    "tournamentsPlayed": 0,
+    "resetsAt": "2026-12-08T15:18:22.000Z"
+  }
 }
 ```
 

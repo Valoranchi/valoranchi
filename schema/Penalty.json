@@ -69,6 +69,26 @@
             }
           ]
         },
+        "infraction": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "rating": {
+                  "type": ["string", "null"]
+                }
+              },
+              "required": ["name", "rating"],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "effects": {
           "type": "array",
           "items": {
@@ -86,6 +106,7 @@
         "queueIds",
         "warning",
         "restriction",
+        "infraction",
         "effects"
       ],
       "additionalProperties": false

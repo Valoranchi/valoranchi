@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/AgentStore",
+  "definitions": {
+    "AgentStore": {
+      "type": "object",
+      "properties": {
+        "featured": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/AgentStoreAgent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "next": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/AgentStoreAgent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AgentStoreAgent"
+          }
+        }
+      },
+      "required": ["featured", "next", "agents"],
+      "additionalProperties": false
+    },
+    "AgentStoreAgent": {
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": ["string", "null"]
+        },
+        "icon": {
+          "$ref": "#/definitions/Image"
+        },
+        "owned": {
+          "type": "boolean"
+        },
+        "price": {
+          "$ref": "#/definitions/AgentPrice"
+        }
+      },
+      "required": ["uuid", "name", "role", "icon", "owned", "price"],
+      "additionalProperties": false
+    },
+    "Image": {
+      "type": ["string", "null"]
+    },
+    "AgentPrice": {
+      "type": "object",
+      "properties": {
+        "valorantPoints": {
+          "type": ["number", "null"]
+        },
+        "kingdomCredits": {
+          "type": ["number", "null"]
+        },
+        "agentTokens": {
+          "type": ["number", "null"]
+        }
+      },
+      "required": ["valorantPoints", "kingdomCredits", "agentTokens"],
+      "additionalProperties": false
+    }
+  }
+}

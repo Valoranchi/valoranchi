@@ -58,6 +58,7 @@
 | `store-history` | Print recorded daily store rotations [--days &lt;n&gt;] |
 | `store-seen` | Print when a skin was last seen in daily store (&lt;skin&gt;) |
 | `offers` | Print full item offers catalog and pricing |
+| `agent-store` | Print agent storefront with prices, ownership and featured agents |
 | `order <id>` | Print store order details |
 | `night-market-reveal` | Reveal night market offers (dry-run, --yes to apply) |
 | `buy` | Purchase offer or bundle (--offer &lt;id&gt; \| --bundle &lt;id&gt;, requires --yes --confirm) |

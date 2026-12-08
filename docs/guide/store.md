@@ -103,6 +103,45 @@ riotclient offers
 ]
 ```
 
+### agents
+
+Returns the agent storefront: the agent featured now, the agent featured next, and every agent the store sells.
+Each agent carries its price in Valorant Points, Kingdom Credits and agent tokens, and whether the player owns it.
+Agents missing from the catalogue are left out.
+
+```ts
+const store = await client.store.agents();
+console.log(store.featured?.name, store.featured?.price);
+```
+
+```bash
+riotclient agent-store
+```
+
+```json
+{
+  "featured": {
+    "uuid": "7c8a4701-4de6-9355-b254-e09bc2a34b72",
+    "name": "Miks",
+    "role": "Controller",
+    "icon": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/displayicon.png",
+    "owned": false,
+    "price": { "valorantPoints": 1000, "kingdomCredits": 8000, "agentTokens": 1 }
+  },
+  "next": null,
+  "agents": [
+    {
+      "uuid": "7c8a4701-4de6-9355-b254-e09bc2a34b72",
+      "name": "Miks",
+      "role": "Controller",
+      "icon": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/displayicon.png",
+      "owned": false,
+      "price": { "valorantPoints": 1000, "kingdomCredits": 8000, "agentTokens": 1 }
+    }
+  ]
+}
+```
+
 ### revealNightMarket
 
 Unveils cards in the active Night Market storefront to reveal discounted skin offers.
