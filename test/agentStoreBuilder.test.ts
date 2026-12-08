@@ -47,6 +47,20 @@ describe("AgentStoreBuilder", () => {
     expect(store.featured?.role).toBe("Controller");
   });
 
+  it("counts an agent offered at no cost as owned", () => {
+    const free: RiotAgentStorefrontResponse = {
+      AgentStore: {
+        ...storefront.AgentStore,
+        AgentStoreOffers: storefront.AgentStore.AgentStoreOffers.map((entry) =>
+          entry.AgentID === MIKS
+            ? { ...entry, StoreOffers: entry.StoreOffers.map((offer) => ({ ...offer, Cost: {} })) }
+            : entry,
+        ),
+      },
+    };
+    expect(AgentStoreBuilder.build(free, catalogue, new Set()).featured?.owned).toBe(true);
+  });
+
   it("omits agents that are missing from the catalogue", () => {
     const store = AgentStoreBuilder.build(storefront, new Catalogue(catalogueData), new Set());
     expect(store.agents).toEqual([]);

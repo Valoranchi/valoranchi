@@ -11,6 +11,11 @@ function costIn(offers: RiotStoreOffer[], currency: string): number | null {
   return offer ? offer.Cost[currency] : null;
 }
 
+// The starting agents are offered at no cost and never show up as entitlements.
+function isFree(offers: RiotStoreOffer[]): boolean {
+  return offers.every((offer) => Object.keys(offer.Cost).length === 0);
+}
+
 function priceOf(offers: RiotStoreOffer[]): AgentPrice {
   return {
     valorantPoints: costIn(offers, CURRENCY_UUIDS.valorantPoints),
@@ -38,7 +43,7 @@ export class AgentStoreBuilder {
           name: agent.displayName,
           role: agent.role?.displayName ?? null,
           icon: agent.displayIcon,
-          owned: ownedAgentUuids.has(uuid),
+          owned: ownedAgentUuids.has(uuid) || isFree(entry.StoreOffers),
           price: priceOf(entry.StoreOffers),
         },
       ];

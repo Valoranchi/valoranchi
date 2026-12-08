@@ -175,6 +175,16 @@ function buildLimits(
   };
 }
 
+function isEligible(raw: RiotPremierEligibilityResponse): boolean {
+  return (
+    raw.eligible ??
+    raw.IsEligible ??
+    (raw.accountVerificationStatus !== false &&
+      raw.rankedPlacementCompletionStatus !== false &&
+      !raw.playerRestrictions)
+  );
+}
+
 export class PremierBuilder {
   static rosterIdOf(player: RiotPremierPlayerResponse | null): string | null {
     const rosterId = player?.rosterId;
@@ -186,9 +196,7 @@ export class PremierBuilder {
     const roster = this.rosterIdOf(input.player) ? input.roster : null;
     const team = roster ? toTeam(roster, active) : null;
     return {
-      eligible: input.eligibility
-        ? (input.eligibility.eligible ?? input.eligibility.IsEligible ?? true)
-        : null,
+      eligible: input.eligibility ? isEligible(input.eligibility) : null,
       season: active ? toSeason(active) : null,
       team,
       matches: team && input.rosterMatches ? buildMatches(input.rosterMatches) : [],

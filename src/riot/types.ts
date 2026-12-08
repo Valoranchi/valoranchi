@@ -927,6 +927,9 @@ export interface RiotPremierPlayerResponse {
 export interface RiotPremierEligibilityResponse {
   eligible?: boolean;
   IsEligible?: boolean;
+  accountVerificationStatus?: boolean;
+  rankedPlacementCompletionStatus?: boolean;
+  playerRestrictions?: Record<string, unknown> | null;
 }
 
 export interface RiotPremierMemberResponse {

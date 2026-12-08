@@ -71,6 +71,21 @@ describe("PremierBuilder.build", () => {
     expect(history[0]?.leagueGames).toBe(6);
   });
 
+  it("reads a player with restrictions as not eligible", () => {
+    const eligibility = {
+      accountVerificationStatus: true,
+      rankedPlacementCompletionStatus: true,
+      playerRestrictions: { Sources: ["COMMS_RESTRICTION"] },
+    };
+    expect(PremierBuilder.build(input({ eligibility }), NOW).eligible).toBe(false);
+    expect(
+      PremierBuilder.build(
+        input({ eligibility: { ...eligibility, playerRestrictions: null } }),
+        NOW,
+      ).eligible,
+    ).toBe(true);
+  });
+
   it("reads the eligibility, the match limits and the reset time", () => {
     const premier = PremierBuilder.build(input({ eligibility: null }), NOW);
     expect(premier.eligible).toBeNull();
